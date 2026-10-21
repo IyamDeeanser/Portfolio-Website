@@ -570,6 +570,11 @@ html.gx-open.lenis.lenis-stopped { overflow: visible; }
 .tbl tbody tr + tr > * { border-top: 1px solid var(--line); }
 .tbl td { color: #cfd1d5; }
 .links { display: flex; gap: .7rem; flex-wrap: wrap; }
+/* long link labels (article titles) wrap instead of widening the page on phones */
+.links .pill { white-space: normal; height: auto; min-height: 42px; padding-block: .55rem; max-width: 100%; line-height: 1.3; }
+.links .pill .i { flex: none; }
+/* article columns never grow past the screen, whatever sits inside them */
+.prose, .prose section { grid-template-columns: minmax(0, 1fr); }
 .embed { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 940px; border-radius: var(--r); overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); display: grid; place-items: center; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .embed-ui { display: grid; justify-items: center; gap: 1rem; text-align: center; padding: 1rem; }
