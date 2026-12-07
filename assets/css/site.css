@@ -641,3 +641,26 @@ dialog.lb::backdrop { background: transparent; }
   transform: scale(.98); transition-duration: .08s;
 }
 .callout:active, .back:active, .nav-links a:active, .toc a:active { opacity: .6; transition-duration: .08s; }
+
+/* ---------- work projects: a tile per company (homepage) and a page per company ---------- */
+.wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 1.6rem; }
+.wtile .tile-img { aspect-ratio: 21 / 9; }
+.wtile .tile-body { gap: .7rem; padding-bottom: 1.6rem; }
+.wtile h3 { align-items: center; gap: .7rem; }
+.wt-logo { flex: none; width: 30px; height: 30px; background: #f3f3f1; padding: 3px; object-fit: contain; }
+/* the projects, as a bullet list with a small photo per bullet (after the skills section's project chips) */
+.wt-list { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.wt-list li { display: flex; align-items: center; gap: .7rem; color: var(--text-2); font-size: .95rem; line-height: 1.35; }
+.wt-list img, .wt-list i {
+  flex: none; width: 26px; height: 26px; object-fit: cover; background: var(--bg-3); border: 1px solid var(--line);
+}
+.wt-list i { display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: .62rem; color: var(--text-3s); letter-spacing: .02em; }
+@media (hover: hover) and (pointer: fine) { .wtile:hover .wt-list li { color: var(--text); } }
+@media (max-width: 860px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }
+/* company page */
+.wprose section + section { padding-top: .4rem; }
+.wnum { display: block; margin-bottom: .55rem; font-family: var(--mono); font-size: .72rem; font-weight: 400; letter-spacing: .08em; color: var(--accent); }
+.wstat { display: flex; align-items: baseline; gap: .8rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.wstat b { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: calc(var(--k) * -0.035em); line-height: 1; color: var(--text); white-space: nowrap; }
+.wstat b sup { font-size: .5em; vertical-align: .9em; letter-spacing: 0; }
+.wstat span { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3s); }
