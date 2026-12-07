@@ -4,17 +4,24 @@ An online record of my projects and experiences. A static site served by GitHub 
 
 ## Branches
 
-- `master`: the site that is live at timothycai.com.
-- `redesign`: the hardware redesign. Pushing here does not change the live site.
+- `master`: live at timothycai.com (GitHub Pages republishes a minute or two after a push).
+- `draft`: the unpublished working version. Changes land here first; publishing means moving
+  `master` up to `draft`. Commit messages carry `[CF-Pages-Skip]` so Cloudflare doesn't build it.
+- `redesign`: the original handwritten site, kept viewable at timothycai.pages.dev. Leave it alone.
+- `old-site`: the same original site, untouched, as it was before the redesign went live.
 
-To go live, open a pull request from `redesign` into `master` and merge it. Pages republishes in a minute or two.
-To roll back, revert that merge.
+## How edits work
+
+Timothy edits in VS Code in his local copy and saves; he doesn't commit, pull or push. Claude does
+all of the git: on "sync" it reads his edits, puts them and its own changes on `draft`, and writes
+the result back into his folder, including git's own files, so VS Code shows an up-to-date `draft`.
+On "publish" it moves `master` up to `draft`. The procedure is in `tools/sync.py`.
 
 ## Preview locally
 
-    python3 -m http.server 8000
-
-Then open http://localhost:8000. All old URLs still work: `projectpages/*.html` and every file under `assets/img/`, including the résumé and the report PDFs.
+Double-click `preview.bat` (Windows), or run `python3 -m http.server 8000` here, then open
+http://localhost:8000. All old URLs still work: `projectpages/*.html` and every file under
+`assets/img/`, including the résumé and the report PDFs.
 
 ## What's where
 
