@@ -154,9 +154,12 @@ def cmd_push(state_p):
     revs = (head + "\n" + "".join(f"^{h}\n" for h in st.get("have", [base]))).encode()
     tmp = OUT / "_work"
     tmp.mkdir()
-    name = git("pack-objects", "--revs", "-q", str(tmp / "pack"), inp=revs).decode().strip()
+    pk = ROOT / ".git" / "claude-sync-pack"      # same disk as the repo: git renames its temp files into place
+    subprocess.run(["rm", "-rf", str(pk)], check=True)
+    pk.mkdir()
+    name = git("pack-objects", "--revs", "-q", str(pk / "pack"), inp=revs).decode().strip()
     for ext in ("pack", "idx"):
-        put(f".git\\objects\\pack\\pack-{name}.{ext}", (tmp / f"pack-{name}.{ext}").read_bytes())
+        put(f".git\\objects\\pack\\pack-{name}.{ext}", (pk / f"pack-{name}.{ext}").read_bytes())
     put(f".git\\refs\\heads\\{BRANCH}", head + "\n")
     put(f".git\\refs\\remotes\\origin\\{BRANCH}", head + "\n")
     put(".git\\HEAD", f"ref: refs/heads/{BRANCH}\n")
