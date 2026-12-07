@@ -12,10 +12,10 @@ An online record of my projects and experiences. A static site served by GitHub 
 
 ## How edits work
 
-Timothy edits in VS Code in his local copy and saves; he doesn't commit, pull or push. Claude does
-all of the git: on "sync" it reads his edits, puts them and its own changes on `draft`, and writes
-the result back into his folder, including git's own files, so VS Code shows an up-to-date `draft`.
-On "publish" it moves `master` up to `draft`. The procedure is in `tools/sync.py`.
+Timothy edits in VS Code in his local copy and saves; he doesn't commit, pull or push. His copy
+is plain files (no git), and Claude does all of the git: on "sync" it reads his edits, puts them
+and its own changes on `draft`, and copies the result back into his folder. On "publish" it moves
+`master` up to `draft`. The procedure is in `tools/sync.py`.
 
 ## Preview locally
 

@@ -2,11 +2,13 @@
 """Keep Timothy's local copy (edited in VS Code) and GitHub in step, with Claude doing all the git.
 
 Timothy edits files in his folder and saves. He doesn't commit, pull or push. Claude reaches his
-PC only through file tools (copy files in and out of a connected folder), so this script does the
-git work in Claude's workspace and writes out exactly what his folder needs.
+PC only through file tools (copy files in and out of a connected folder), and those tools may not
+write inside a .git folder, so his copy is plain files: git lives only in Claude's workspace and on
+GitHub. (His old local git was renamed public\\.git-backup so VS Code's own git buttons can't push
+stale work or pull the old site from the redesign branch.)
 
   His folder (Windows):  C:\\Users\\Timot\\Nextcloud\\Additional Drive Storage\\Portfolio Website
-    public\\              the site, a git clone (core.autocrlf=true, so text files have CRLF)
+    public\\              the site, plain files with Windows line endings (CRLF)
     .claude-sync.json     sync state, outside the repo: which commit his folder holds
   Branches:  draft    = the unpublished working version. Every commit message ends with
                         [CF-Pages-Skip] so Cloudflare does not build a preview of it.
@@ -15,18 +17,17 @@ git work in Claude's workspace and writes out exactly what his folder needs.
 
 A sync (WORK = a clone of the repo in Claude's workspace, on branch draft, at the state's commit):
 
- 1. Ask for the folder above if it isn't connected. Stage <folder>\\.claude-sync.json and
-    public\\.git\\config, then run:  python3 tools/sync.py files STATE.json
+ 1. Ask for the folder above if it isn't connected. Stage <folder>\\.claude-sync.json (STATE.json),
+    then run:  python3 tools/sync.py files STATE.json
     and stage every path it prints (device_stage_files, 50 per call). Paths that fail to stage were
     deleted on his side. If he says he added images or pages, list those folders and stage them too.
  2. python3 tools/sync.py pull STATE.json [--gone=rel/path ...] [extra/rel/paths ...]
     -> commits his real edits (line endings normalised) as him. Then Claude makes its own changes,
        commits (message ends with [CF-Pages-Skip]) and pushes draft.
  3. python3 tools/sync.py push STATE.json
-    -> fills /mnt/user-data/outputs/sync with the changed site files (CRLF) and the git bookkeeping
-       (a pack of the commits he lacks, the draft refs, HEAD, a fresh index, the branch's tracking
-       config) so VS Code shows a clean, up-to-date "draft". Prints the device_commit_files list.
-       Write it (50 per call), and copy outputs/sync/.claude-sync.json to <folder>\\.claude-sync.json.
+    -> fills /mnt/user-data/outputs/sync with the site files that changed since his folder's commit
+       (CRLF), and prints the device_commit_files list. Write it (50 per call), remove any files it
+       lists as deleted, and copy outputs/sync/.claude-sync.json to <folder>\\.claude-sync.json.
 
 Publishing: git push origin draft:master (a fast-forward), after he says so. Nothing else goes live.
 """
@@ -151,26 +152,7 @@ def cmd_push(state_p):
             deleted.append(path)
         else:
             put(path.replace("/", "\\"), to_device(blob(head, path)))
-    revs = (head + "\n" + "".join(f"^{h}\n" for h in st.get("have", [base]))).encode()
-    tmp = OUT / "_work"
-    tmp.mkdir()
-    pk = ROOT / ".git" / "claude-sync-pack"      # same disk as the repo: git renames its temp files into place
-    subprocess.run(["rm", "-rf", str(pk)], check=True)
-    pk.mkdir()
-    name = git("pack-objects", "--revs", "-q", str(pk / "pack"), inp=revs).decode().strip()
-    for ext in ("pack", "idx"):
-        put(f".git\\objects\\pack\\pack-{name}.{ext}", (pk / f"pack-{name}.{ext}").read_bytes())
-    put(f".git\\refs\\heads\\{BRANCH}", head + "\n")
-    put(f".git\\refs\\remotes\\origin\\{BRANCH}", head + "\n")
-    put(".git\\HEAD", f"ref: refs/heads/{BRANCH}\n")
-    git("read-tree", head, env={"GIT_INDEX_FILE": str(tmp / "index")})
-    put(".git\\index", (tmp / "index").read_bytes())
-    cfg = UPLOADS / ".git/config"
-    c = cfg.read_text().replace("\r\n", "\n")
-    if f'[branch "{BRANCH}"]' not in c:
-        c = c.rstrip("\n") + f'\n[branch "{BRANCH}"]\n\tremote = origin\n\tmerge = refs/heads/{BRANCH}\n'
-        put(".git\\config", c.replace("\n", "\r\n"))
-    new = {"commit": head, "have": [head], "branch": BRANCH}
+    new = {"commit": head, "branch": BRANCH}
     (OUT / ".claude-sync.json").write_text(json.dumps(new, indent=1))
     json.dump(new, open(state_p, "w"), indent=1)
     print(json.dumps(files, indent=1))
