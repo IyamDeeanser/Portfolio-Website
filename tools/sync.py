@@ -48,8 +48,11 @@ GENERATED = ("assets/goblet/",)  # the tour's frame packs: rebuilt by tools/enco
 
 
 def git(*a, inp=None, env=None):
-    return subprocess.run(["git", "-C", str(ROOT), *a], input=inp, capture_output=True, check=True,
-                          env={**os.environ, **(env or {})}).stdout
+    r = subprocess.run(["git", "-C", str(ROOT), *a], input=inp, capture_output=True,
+                       env={**os.environ, **(env or {})})
+    if r.returncode:
+        sys.exit(f"git {' '.join(a)} failed:\n{r.stderr.decode()}\n(WORK must be a full clone, not --filter=blob:none)")
+    return r.stdout
 
 
 def is_text(b):
@@ -68,10 +71,8 @@ def from_device(b, repo_blob):
 
 
 def blob(rev, path):
-    try:
-        return git("show", f"{rev}:{path}")
-    except subprocess.CalledProcessError:
-        return None
+    r = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{path}"], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
 
 
 def dev(rel):
