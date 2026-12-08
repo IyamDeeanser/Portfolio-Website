@@ -437,14 +437,15 @@ html.gx-open.lenis.lenis-stopped { overflow: visible; }
 .tile h3 small { font-size: 1rem; font-weight: 400; color: var(--text-2); letter-spacing: 0; }
 .tile .meta { display: flex; gap: .8rem; align-items: center; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3s); }
 .tile .meta .wip { color: var(--accent); }
-/* achievements, then skills, as a hanging bullet list */
+/* achievements as a hanging bullet list */
 .hl-list { list-style: none; margin: .15rem 0 0; padding: 0; display: grid; gap: .4rem; }
 .hl-list li { position: relative; padding-left: 1.05rem; color: var(--text-2); font-size: .95rem; line-height: 1.45; }
 .hl-list li::before {
   content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
-.hl-list li.sk { color: var(--text-3s); font-size: .88rem; }
-.hl-list li.sk::before { background: none; box-shadow: inset 0 0 0 1px var(--text-3); }
+/* the skills a project used: a quiet labelled line under a hairline, apart from the achievements */
+.tile-skills { margin-top: .4rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--text-3s); font-size: .86rem; line-height: 1.5; }
+.tile-skills span { display: block; margin-bottom: .2rem; font-family: var(--mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
 .tile .go { position: absolute; right: 1.1rem; bottom: 1.2rem; color: var(--text-3); transition: color .2s, translate .3s var(--ease); }
 .tile.big { grid-column: span 2; grid-row: span 2; }
 .tile.big .tile-img { aspect-ratio: auto; flex: 1; min-height: 340px; }
