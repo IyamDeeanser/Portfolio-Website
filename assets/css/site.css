@@ -675,7 +675,7 @@ dialog.lb::backdrop { background: transparent; }
 /* every work tile: text on a solid cover, the photo beside it. On hover the cover slides away from the
    photo and the photo widens into the space it leaves (the text drifts with it, over a shade).
    Regular tiles: text left. Stars (from 861px up): Sharkbite text right, UNC Gripper (flip) text left. */
-.wk { --dur: .72s; --ease: cubic-bezier(.65, 0, .35, 1); }
+.wk { --dur: 1.5s; --ease: cubic-bezier(.37, 0, .63, 1); }   /* a slow, even ease-in-out (sine): smooth from start to finish */
 .wk:not(.star) { display: block; height: 232px; --cover: 54%; --reveal: 30%; --slide: -44.4%; }   /* slide = (reveal - cover) / cover */
 .wk:not(.star) .wk-img { position: absolute; top: 0; bottom: 0; right: 0; left: var(--reveal); aspect-ratio: auto; }
 .wk:not(.star) .wk-img img { position: absolute; inset: 0; }
@@ -695,7 +695,8 @@ dialog.lb::backdrop { background: transparent; }
 .wk:not(.star) .wk-subt { font-size: .92rem; line-height: 1.35; }
 .wk:not(.star) .wk-sum { font-size: .9rem; }
 .wk:not(.star) .go { z-index: 3; color: var(--text-2); }
-.wk .wk-img img { transition: transform 1.1s var(--ease); }
+.wk .wk-img img { transition: transform calc(var(--dur) + .3s) var(--ease); }
+.wk::before, .wk .wk-body, .wk .wk-img img { will-change: transform; }   /* kept on the GPU so the slide never stutters */
 @media (hover: hover) and (pointer: fine) {
   .wk:hover { background: var(--bg-2); }
   .wk:not(.star):hover::before, .wk.star:hover::before { transform: translateX(var(--slide)); }
