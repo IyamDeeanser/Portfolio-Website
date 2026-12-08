@@ -620,7 +620,7 @@
   }
   function build(t) {
     scroller.innerHTML = "";
-    var bg = t.querySelector(".wk-bg img");
+    var bg = t.querySelector(".wk-img img");          // the tile's photo heads the panel, framed the same way
     if (bg) {
       var hero = document.createElement("div"); hero.className = "wx-hero";
       hero.appendChild(bg.cloneNode()); hero.firstChild.loading = "eager"; scroller.appendChild(hero);
@@ -629,6 +629,8 @@
     inner.appendChild(t.querySelector(".wk-co").cloneNode(true));
     var h = document.createElement("h2"); h.className = "wx-title"; h.id = "wx-title";
     h.innerHTML = t.querySelector("h4 button").innerHTML; inner.appendChild(h);
+    var sub = t.querySelector(".wk-subt");
+    if (sub) { var sb = sub.cloneNode(true); sb.className = "wx-sub"; inner.appendChild(sb); }
     var fig = t.querySelector(".wk-fig");
     if (fig) { var f = fig.cloneNode(true); f.className = "wx-fig"; inner.appendChild(f); }
     var more = t.querySelector(".wk-more");

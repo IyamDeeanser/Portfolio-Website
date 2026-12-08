@@ -36,8 +36,10 @@ http://localhost:8000. All old URLs still work: `projectpages/*.html` and every 
 Portfolio has two parts: Work (internship projects) and Personal (the project tiles with their own pages).
 Each work project is an `<article class="wk">` in `index.html`, inside `<div class="wk-grid">`:
 
-- The tile shows the company tag, the title, one line (`wk-sum`) and an optional key number (`wk-fig`).
-  Add `wide` to the article's class (plus a `wk-bg` image) to make a featured tile.
+- The tile shows the company tag, the title, an optional short description (`wk-subt`) and one line (`wk-sum`).
+- A photo goes first inside the article: `<div class="wk-img"><img src="assets/img/work/NAME.webp" alt="..." style="object-position: 50% 30%" loading="lazy"></div>`.
+  `object-position` says which part of the photo stays in frame (left-right, top-bottom). The same photo heads the expanded view.
+- Add `wide` to the article's class to make it a full-width featured tile.
 - Clicking a tile expands it to fill the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
   the role/when/where facts and the text. Add more `<p>` paragraphs there, and photos as
   `<figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure>`
