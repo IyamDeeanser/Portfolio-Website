@@ -41,6 +41,9 @@ Each work project is an `<article class="wk">` in `index.html`, inside `<div cla
   `object-position` says which part of the photo stays in frame (left-right, top-bottom). The same photo heads the expanded view.
 - Add `star` to the article's class for a full-row highlighted tile (photo beside the text); add `flip` too to put
   the photo on the right. Until a star has its photo, `<div class="wk-img wk-img-tbd"><span>Photo</span></div>` holds its place.
+- Work and Personal both open collapsed, showing only the projects marked `data-pin` (Sharkbite, UNC Gripper, Goblet,
+  Scalable TVC, RotaSat); "Show all" under each opens the rest. To change which projects show, move `data-pin` to
+  another `<article class="wk ...">` or `<a class="tile ...">`. The number on the button is written in its label.
 - Highlighted stats: each `<p class="wk-stat"><b>XX</b><span>Stat label</span></p>` inside `wk-stats` (stars have two).
   Replace the XX and the label, or delete a stat you don't want. They show on the tile only.
 - Clicking a tile expands it into a larger card in the middle of the screen. What it shows is in the tile's hidden `<div class="wk-more">`:

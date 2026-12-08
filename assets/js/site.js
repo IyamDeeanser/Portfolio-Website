@@ -173,6 +173,55 @@
     });
   }
 
+  /* Work and Personal open collapsed to their highlighted projects (marked data-pin in the HTML). "Show all"
+     opens the rest: they fade up in order, and the two Work stars go back to full size (on wide screens they
+     sit side by side while collapsed, so they fade up into their new places too).
+     "Show fewer" folds them away again, scrolling back up to the heading if it has gone off screen.
+     A link to a project that is folded away (like #work-gse) opens its section first. */
+  var moreBtns = Array.prototype.slice.call(document.querySelectorAll("button[data-more]"));
+  function setOpen(btn, open, instant) {
+    var grid = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!grid || grid.classList.contains("is-collapsed") === !open) return;
+    var head = btn.getAttribute("data-more") === "personal" ? document.getElementById("personal") : document.getElementById("work");
+    if (!open && grid.classList.contains("filtered") && pfBar) {      // fold back to the unfiltered highlights
+      var all = pfBar.querySelector('button[data-f="all"]'); if (all) all.click();
+    }
+    grid.classList.toggle("is-collapsed", !open);
+    if (head && head.id === "personal") { if (open) head.removeAttribute("data-collapsed"); else head.setAttribute("data-collapsed", ""); }
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    var label = btn.querySelector(".more-l");
+    if (!btn._more) btn._more = label.textContent;
+    label.textContent = open ? "Show fewer" : btn._more;
+    if (window.__lenis && window.__lenis.resize) window.__lenis.resize();
+    // wide screens lay the collapsed Work stars out side by side, so they re-settle in their new places
+    if (!instant && grid.id === "work-grid" && window.matchMedia("(min-width: 1024px)").matches)
+      Array.prototype.slice.call(grid.querySelectorAll("[data-pin]")).forEach(function (t, i) {
+        if (t.animate) t.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+          { duration: 480, delay: i * 55, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" });
+      });
+    if (open) {
+      var fresh = Array.prototype.slice.call(grid.children).filter(function (t) { return !t.hasAttribute("data-pin") && !t.hidden; });
+      fresh.forEach(function (t, i) {
+        t.classList.add("in", "now");                  // they are already on screen: skip the scroll reveal
+        if (!instant && t.animate) t.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+          { duration: 560, delay: 110 + i * 55, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" });
+      });
+      if (head && head.id === "personal" && !instant && pfBar && pfBar.animate)
+        pfBar.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "ease-out" });
+    } else if (head && head.getBoundingClientRect().top < 0) {
+      if (window.__lenis) window.__lenis.scrollTo(head, { offset: -96 });
+      else head.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+  moreBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () { setOpen(btn, btn.getAttribute("aria-expanded") !== "true"); });
+  });
+  var deep = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (deep) moreBtns.forEach(function (btn) {
+    var grid = document.getElementById(btn.getAttribute("aria-controls"));
+    if (grid && grid.contains(deep) && grid.classList.contains("is-collapsed") && !deep.closest("[data-pin]")) setOpen(btn, true, true);
+  });
+
   /* where am I: the nav link for the section you are reading lights up, and a bar slides under it.
      A section counts as current once its top passes 35% of the way down the screen. On project pages
      Portfolio is always current. On phones the link row scrolls itself to keep the current one in view. */
