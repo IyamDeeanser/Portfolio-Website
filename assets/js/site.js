@@ -629,8 +629,6 @@
     h.innerHTML = t.querySelector("h4 button").innerHTML; inner.appendChild(h);
     var sub = t.querySelector(".wk-subt");
     if (sub) { var sb = sub.cloneNode(true); sb.className = "wx-sub"; inner.appendChild(sb); }
-    var stats = t.querySelector(".wk-stats");
-    if (stats) inner.appendChild(stats.cloneNode(true));
     var more = t.querySelector(".wk-more");
     if (more) { more.hidden = false; inner.appendChild(more); }
     scroller.appendChild(inner);

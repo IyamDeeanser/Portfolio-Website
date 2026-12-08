@@ -778,13 +778,9 @@ html:has(.wx[open]) { overflow: hidden; }
 .wx-in { position: relative; z-index: 1; background: var(--bg-2); padding: clamp(1.4rem, 3vw, 2.2rem); max-width: none; margin: 0; }
 .wx-sub { margin-top: .6rem; color: var(--text); font-size: clamp(1rem, 1.4vw, 1.12rem); }
 .wx-title { margin-top: .8rem; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: calc(var(--k) * -0.04em); line-height: .95; text-wrap: balance; }
-.wx .wk-stats { margin-top: 1.3rem; padding-top: 0; gap: 1rem 2.5rem; }
-.wx .wk-stat b { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: calc(var(--k) * -0.04em); }
-.wx .wk-stat span { font-size: .72rem; }
 /* the text runs full width; supporting photos sit two to a row, cropped to the same shape (click one for the whole photo) */
-.wx .wk-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.wx .wk-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
 .wx .wk-more > * { grid-column: 1 / -1; }
-.wx .wk-more .facts { margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem 1.5rem; }
 .wx .wk-more > p { color: var(--text-2); font-size: 1rem; line-height: 1.65; }
 .wx .wk-more .media { grid-column: auto; margin: .2rem 0 0; }
 .wx .wk-more .media:only-of-type, .wx .wk-more .media:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
