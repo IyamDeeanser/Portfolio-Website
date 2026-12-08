@@ -36,7 +36,8 @@
     "float sc(float r,float y){float q=r*r-y*y;return 2.0*sqrt(0.5*(q+sqrt(q*q+0.003)));}",
     // half-chord through a disc of radius r, softened in proportion to r (stays clean as r goes to 0)
     "float cone(float r,float y){float q=r*r-y*y;float e=0.22*r*r;return sqrt(0.5*(q+sqrt(q*q+e*e)));}",
-    "float wedge(float dxa,float y,float cell,float Ro,float j,float xs){",
+    "float wedge(float dxa,float y,float cell,float Ro,float j,float xs,out float hot){",
+    "  hot=0.0;",
     "  if(j<0.0) return 0.0;",
     "  float r1=hash(vec2(j,5.3)), r2=hash(vec2(j,8.9));",
     "  float dist=min(0.12+j*0.16,0.8);",                                // turbulence takes over downstream
@@ -58,6 +59,7 @@
     "  float side=max(0.0,1.0+((r1-0.5)*0.6+wq*0.5*dist)*yy/(abs(yy)+0.12));",    // top and bottom never match (smooth across the axis)
     "  float halo=exp(-yy*yy*2.6/(1.0+0.35*j))*smoothstep(0.0,0.5,dxa)*exp(-dxa/(0.9*Lt))*0.14;",  // glow it throws into the gas
     "  float dk=0.88+0.12*hash(vec2(j*7.1,uJit*97.0));",                 // per-frame shimmer
+    "  hot=exp(-v*v*5.0)*sqrt((rc+0.06)/(rb+0.06))*smoothstep(0.0,0.03+0.24*j,dxa)*exp(-t*2.6)*(1.0-tail2)*dk;",   // the white-hot heart, just behind the tip
     "  return ((0.8*fill+0.2*edge)*along*side+halo)*dk;",
     "}",
     "void main(){",
@@ -120,7 +122,8 @@
     "  float Si=max(S-0.2,0.0);",
     "  float barrel=(sc(S+0.04,ay)-sc(Si,ay))/(2.0*max(S+0.04-Si,0.24))*smoothstep(0.05,0.3,S);",
     "  float barrelE=barrel*(xs<fw ? 0.045 : 0.025*exp(-max(u,0.0)/4.0))*(1.0-tail);",
-    "  float glowE=exp(-pow(max(ay/Ro-1.0,0.0)*4.5,2.0))*0.035;",          // light scattered just outside the jet
+    "  float out1=max(ay/Ro-1.0,0.0);",
+    "  float glowE=exp(-out1*out1*20.0)*0.035+exp(-out1*3.2)*(0.012+0.0012*xs);",      // light scattered just outside the jet, and a fainter, wider glow in the air around it
     // Mach diamonds, after hot-fire footage. Each one is a feature of the flow, not a shape on top of it:
     // the incident shocks meet at a sharp upstream tip, and from there a wedge of hot gas opens downstream,
     // bounded by the reflected shocks (the same lines that run out to the jet edge). Its brightness decays
@@ -131,7 +134,12 @@
     "  float dxa=f*cell;",                                              // distance downstream of the last apex
     "  float Ik=3.3*exp(-max(j,0.0)/(4.5*max(P,0.1)));",
     "  float Ik2=3.3*exp(-max(j-1.0,0.0)/(4.5*max(P,0.1)));",
-    "  float wd=wedge(dxa,y,cell,Ro,j,xs)*Ik+wedge(dxa+cell,y,cell,Ro,j-1.0,xs)*Ik2;",
+    "  float h1,h2;",
+    "  float wd=wedge(dxa,y,cell,Ro,j,xs,h1)*Ik+wedge(dxa+cell,y,cell,Ro,j-1.0,xs,h2)*Ik2;",
+    "  float hot=h1*Ik+h2*Ik2;",
+    // bloom: the glare a camera picks up around each diamond (the nearest one and its two neighbours, so it is continuous)
+    "  float kd=4.5*max(P,0.1), bx=dxd-0.5;",
+    "  float bl=(step(0.0,k)*exp(-bx*bx/1.1-max(k,0.0)/kd)+step(1.0,k)*exp(-(bx+cell)*(bx+cell)/1.1-max(k-1.0,0.0)/kd)+step(-1.0,k)*exp(-(bx-cell)*(bx-cell)/1.1-max(k+1.0,0.0)/kd))*exp(-y*y*1.7);",
     // the converging incident-shock cone feeds each tip: the gas inside it is hotter and lighter
     "  float conv=xs<fw ? 1.0 : smoothstep(0.35,0.65,f);",
     "  float Sc=max(S,0.02);",
@@ -141,10 +149,11 @@
     "  float disk=step(0.0,k)*exp(-pow(dxd/0.2,2.0))*cone(rd,y+(hash(vec2(k,2.0))-0.5)*0.1)/rd*2.4*exp(-max(k,0.0)/2.5);",
     "  float heat=0.45+0.55*Pc;",                                       // cooler and dimmer when throttled down
     "  float Eg=(shellE+coreE+barrelE+glowE)*(0.85+0.15*n2)*2.5*fade;",
-    "  float Ed=((wd+tipg+coneE)*mix(0.35,1.0,ms)+disk*(1.0-ms)*(1.0-ms))*start*fade;",
+    "  float Ed=((wd+tipg+coneE+bl*0.24)*mix(0.35,1.0,ms)+disk*(1.0-ms)*(1.0-ms))*start*fade;",
+    "  float Eh=hot*ms*start*fade;",
     // colour comes from intensity: red saturates first, then green, then blue, like film exposing hot gas.
     // the shocked gas in the diamonds is hotter, so it runs whiter
-    "  col+=(vec3(1.0,0.37,0.14)*Eg+vec3(1.0,0.6,0.34)*Ed)*fl*heat;",
+    "  col+=(vec3(1.0,0.37,0.14)*Eg+vec3(1.0,0.6,0.34)*Ed+vec3(1.0,0.72,0.5)*Eh*1.5)*fl*heat;",
     " }",
     " col*=1.0+uFlash*1.2;",
     " col=1.0-exp(-col*1.6);",
