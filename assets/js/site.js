@@ -631,8 +631,8 @@
     h.innerHTML = t.querySelector("h4 button").innerHTML; inner.appendChild(h);
     var sub = t.querySelector(".wk-subt");
     if (sub) { var sb = sub.cloneNode(true); sb.className = "wx-sub"; inner.appendChild(sb); }
-    var fig = t.querySelector(".wk-fig");
-    if (fig) { var f = fig.cloneNode(true); f.className = "wx-fig"; inner.appendChild(f); }
+    var stats = t.querySelector(".wk-stats");
+    if (stats) inner.appendChild(stats.cloneNode(true));
     var more = t.querySelector(".wk-more");
     if (more) { more.hidden = false; inner.appendChild(more); }
     scroller.appendChild(inner);

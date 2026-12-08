@@ -39,7 +39,10 @@ Each work project is an `<article class="wk">` in `index.html`, inside `<div cla
 - The tile shows the company tag, the title, an optional short description (`wk-subt`) and one line (`wk-sum`).
 - A photo goes first inside the article: `<div class="wk-img"><img src="assets/img/work/NAME.webp" alt="..." style="object-position: 50% 30%" loading="lazy"></div>`.
   `object-position` says which part of the photo stays in frame (left-right, top-bottom). The same photo heads the expanded view.
-- Add `wide` to the article's class to make it a full-width featured tile.
+- Add `star` to the article's class for a full-row highlighted tile (photo beside the text); add `flip` too to put
+  the photo on the right. Until a star has its photo, `<div class="wk-img wk-img-tbd"><span>Photo</span></div>` holds its place.
+- Highlighted stats: each `<p class="wk-stat"><b>XX</b><span>Stat label</span></p>` inside `wk-stats` (stars have two).
+  Replace the XX and the label, or delete a stat you don't want. They show on the tile and in the expanded view.
 - Clicking a tile expands it to fill the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
   the role/when/where facts and the text. Add more `<p>` paragraphs there, and photos as
   `<figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure>`
