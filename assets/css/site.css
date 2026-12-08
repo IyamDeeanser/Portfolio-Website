@@ -765,7 +765,7 @@ dialog.lb::backdrop { background: transparent; }
 .wx { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
 .wx::backdrop { background: transparent; }
 html:has(.wx[open]) { overflow: hidden; }
-.wx-dim { position: absolute; inset: 0; background: rgb(6 7 9 / .72); }
+.wx-dim { position: absolute; inset: 0; background: rgb(6 7 9 / .79); }
 .wx-panel {
   position: absolute; inset: 0; margin: auto; display: flex; flex-direction: column; overflow: hidden;
   width: min(720px, 100% - 2 * var(--gutter)); height: fit-content; max-height: min(88dvh, 920px);
