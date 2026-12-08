@@ -639,7 +639,11 @@
   }
   function restore(t) {
     var more = scroller.querySelector(".wk-more");
-    if (more) { more.hidden = true; t.appendChild(more); }
+    if (more) {
+      // drop the closing fade: it holds its end (invisible) and would otherwise still apply the next time this card opens
+      more.getAnimations().forEach(function (a) { a.cancel(); });
+      more.hidden = true; t.appendChild(more);
+    }
   }
 
   /* ---- the morph ----
