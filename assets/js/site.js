@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var IO = "IntersectionObserver" in window;
 
   /* ---- motion helpers, after Apple's fluid-interface approach ----
@@ -226,7 +225,7 @@
     var r = el.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) el.classList.add("now", "in");
   });
-  if (IO && !reduce) {
+  if (IO) {
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -403,7 +402,7 @@
     var vo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
       });
     }, { rootMargin: "100px" });
     vids.forEach(function (v) { vo.observe(v); });
@@ -466,7 +465,7 @@
     if (a.hasAttribute("data-video")) {
       el = document.createElement("video"); el.src = a.getAttribute("href"); el.muted = true; el.loop = true; el.playsInline = true; el.controls = true;
       var pv = thumbOf(k); if (pv.poster) el.poster = pv.poster;
-      if (!reduce) el.autoplay = true;
+      el.autoplay = true;
     } else {
       el = document.createElement("img"); el.alt = a.getAttribute("data-alt") || ""; el.draggable = false;
       var th = thumbOf(k); el.src = th.currentSrc || a.getAttribute("href");      // the thumbnail is already loaded: no blank frame
@@ -604,7 +603,6 @@
 (function () {
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".wk"));
   if (!tiles.length || typeof HTMLDialogElement === "undefined") return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ICON = window.__ICONS || {};
   var dlg = document.createElement("dialog");
   dlg.className = "wx"; dlg.setAttribute("aria-labelledby", "wx-title");
@@ -648,10 +646,7 @@
     var inner = build(t);
     dlg.showModal(); scroller.scrollTop = 0;
     if (window.__lenis) window.__lenis.stop();
-    if (reduce || instant) {
-      panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: instant ? 0 : 180 });
-      busy = false; return;
-    }
+    if (instant) { busy = false; return; }
     panel.animate([{ clipPath: clipOf(t) }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 560, easing: EASE })
       .onfinish = function () { busy = false; };
     inner.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
@@ -669,7 +664,6 @@
       cur = null; busy = false;
       t.querySelector("h4 button").focus({ preventScroll: true });
     }
-    if (reduce) { panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).onfinish = done; return; }
     var inner = scroller.querySelector(".wx-in");
     if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
     closeBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });

@@ -26,7 +26,6 @@
   var pin = root.querySelector(".gx-pin"), stage = root.querySelector(".gx-stage");
   var svg = root.querySelector(".gx-lead");
   var steps = root.querySelectorAll(".gx-step"), btns = root.querySelectorAll(".gx-index button");
-  var reduce = false;   // the tour always animates, by choice, like the hero flame
   var narrow = window.matchMedia("(max-width: 860px)");
   var BG = conf.bg || [10, 11, 13];
   var DIM = conf.dim != null ? conf.dim : 0.62;
@@ -285,8 +284,7 @@
     raf = 0;
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
     var t = target();
-    if (reduce) { mid = cur = t; }
-    else {
+    {
       // with smooth wheel scrolling the scroll itself already glides, so follow it more tightly
       var a = 1 - Math.exp(-dt / ((scroller ? sLenis : window.__lenis) ? TAU * 0.55 : TAU));
       mid += (t - mid) * a;
@@ -312,7 +310,7 @@
       var span = root.offsetHeight - window.innerHeight;
       var y = top + (k + HOLD * 0.5) / n * span;
       if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.4 });
-      else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      else window.scrollTo({ top: y, behavior: "smooth" });
     });
   });
 

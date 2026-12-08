@@ -19,7 +19,6 @@
   var DELAY = root.classList.contains("ign-pre") ? 1.1 : 0.35;  // seconds in the dark before the igniter
   var IGNITER = 0.55;                                            // seconds of igniter before main stage
   var MIN_THROTTLE = 0.2;
-  var reduce = false;   // the flame always animates, by choice, even when the system asks for reduced motion
 
   var gl = canvas.getContext("webgl", { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) { hero.classList.add("no-webgl"); light(); return; }
@@ -211,8 +210,7 @@
     var t = now / 1000;
     var dt = lastNow ? Math.min(0.1, t - lastNow) : 1 / 60; lastNow = t;
     var P = 0, flash = 0, sp = 0, att = 0, state = "Armed";
-    if (reduce) { P = 1; att = 1; state = "Mainstage"; if (!lit) { lit = true; light(); } }
-    else if (seq0 !== null && t >= seq0) {
+    if (seq0 !== null && t >= seq0) {
       var s = t - seq0;
       if (s < IGNITER) {
         // igniter: random pops, building up
@@ -237,19 +235,19 @@
 
     gl.uniform2f(U.uExit, exitPx[0], exitPx[1]);
     gl.uniform1f(U.uR, radPx);
-    gl.uniform1f(U.uTf, reduce ? 1.0 : t % 10);   // wrap is invisible: consecutive frames are uncorrelated anyway
+    gl.uniform1f(U.uTf, t % 10);   // wrap is invisible: consecutive frames are uncorrelated anyway
     gl.uniform1f(U.uP, P);
     gl.uniform1f(U.uSpark, sp);
     gl.uniform1f(U.uFlash, flash);
     gl.uniform1f(U.uAtt, att);
-    var jit = reduce ? 0.5 : Math.random();
+    var jit = Math.random();
     gl.uniform1f(U.uJit, jit);
     // flame light on the engine: follows chamber pressure and the flash, flickering with the flame
     if (glowEl) {
       var gv = Math.min(1, Math.min(P, 1) * (0.84 + 0.16 * jit) + flash * 0.9 + sp * 0.4) * 0.9;
       if (Math.abs(gv - glowLast) > 0.004) { glowEl.style.opacity = gv.toFixed(3); glowLast = gv; }
     }
-    gl.uniform1f(U.uJit2, reduce ? 0.5 : Math.random());
+    gl.uniform1f(U.uJit2, Math.random());
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -268,13 +266,12 @@
     draw(now);
     requestAnimationFrame(loop);
   }
-  function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
-  function still() { if (reduce) draw(performance.now()); }
+  function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
 
   function arm() {
     layout();
     if (seq0 === null) seq0 = performance.now() / 1000 + DELAY;
-    start(); still();
+    start();
   }
   // impatient visitor: any input while still dark fires the engine straight away
   function skip() {
@@ -295,7 +292,7 @@
     engine.addEventListener("load", arm);
     engine.addEventListener("error", function () { skip(); });
   }
-  new ResizeObserver(function () { layout(); still(); }).observe(hero);
+  new ResizeObserver(function () { layout(); }).observe(hero);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
 
   // as the hero scrolls away the engine throttles down; rendering stops once it is gone
@@ -308,6 +305,6 @@
     thrTarget = 1 - (1 - MIN_THROTTLE) * k;
     hero.style.setProperty("--p", p.toFixed(3));
     if (r < 0.6) skip();
-    if (visible) { start(); still(); }
+    if (visible) { start(); }
   }, { threshold: steps }).observe(hero);
 })();
