@@ -595,9 +595,9 @@
   stage.addEventListener("pointercancel", endSwipe);
 })();
 
-/* Work projects: a tile expands to fill the screen.
-   The panel is full-screen from the start and is revealed by a clip-path that grows out of the tile's own
-   rectangle, so nothing inside it is ever stretched; closing shrinks it back into the tile. Each tile keeps
+/* Work projects: a tile expands into a larger card in the middle of the screen, over a dimmed page.
+   The card's box grows out of the tile's own rectangle (its contents fade in once it is nearly there), and
+   closing shrinks it back into the tile. Each tile keeps
    its longer text and any photos in a hidden .wk-more block, which moves into the panel while it is open
    (so photos there open in the photo viewer like everywhere else). Back (or Esc) closes it. */
 (function () {
@@ -606,15 +606,15 @@
   var ICON = window.__ICONS || {};
   var dlg = document.createElement("dialog");
   dlg.className = "wx"; dlg.setAttribute("aria-labelledby", "wx-title");
-  dlg.innerHTML = '<div class="wx-panel"><button class="icon-btn wx-close" type="button" aria-label="Close">' + (ICON.close || "&times;") +
+  dlg.innerHTML = '<div class="wx-dim"></div><div class="wx-panel"><button class="icon-btn wx-close" type="button" aria-label="Close">' + (ICON.close || "&times;") +
     '</button><div class="wx-scroll" data-lenis-prevent></div></div>';
   document.body.appendChild(dlg);
-  var panel = dlg.querySelector(".wx-panel"), scroller = dlg.querySelector(".wx-scroll"), closeBtn = dlg.querySelector(".wx-close");
+  var dim = dlg.querySelector(".wx-dim"), panel = dlg.querySelector(".wx-panel"), scroller = dlg.querySelector(".wx-scroll"), closeBtn = dlg.querySelector(".wx-close");
   var cur = null, busy = false, EASE = "cubic-bezier(.32,.72,0,1)";
 
-  function clipOf(el) {
-    var r = el.getBoundingClientRect();
-    return "inset(" + r.top + "px " + (innerWidth - r.right) + "px " + (innerHeight - r.bottom) + "px " + r.left + "px)";
+  // the card's box as keyframe values; animating the box (not a scale) means nothing inside is ever stretched
+  function box(r) {
+    return { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", right: "auto", bottom: "auto", margin: "0px", maxHeight: "none" };
   }
   function build(t) {
     scroller.innerHTML = "";
@@ -647,8 +647,9 @@
     dlg.showModal(); scroller.scrollTop = 0;
     if (window.__lenis) window.__lenis.stop();
     if (instant) { busy = false; return; }
-    panel.animate([{ clipPath: clipOf(t) }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 560, easing: EASE })
-      .onfinish = function () { busy = false; };
+    var to = panel.getBoundingClientRect(), from = t.getBoundingClientRect();
+    panel.animate([box(from), box(to)], { duration: 520, easing: EASE }).onfinish = function () { busy = false; };
+    dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
     inner.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
       { duration: 460, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
     closeBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300, fill: "backwards" });
@@ -667,8 +668,9 @@
     var inner = scroller.querySelector(".wx-in");
     if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
     closeBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
-    panel.animate([{ clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: clipOf(t) }], { duration: 440, easing: EASE, fill: "forwards" })
-      .onfinish = function () { closeBtn.getAnimations().forEach(function (a) { a.cancel(); }); done(); };
+    dim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" });
+    panel.animate([box(panel.getBoundingClientRect()), box(t.getBoundingClientRect())], { duration: 420, easing: EASE, fill: "forwards" })
+      .onfinish = function () { closeBtn.getAnimations().forEach(function (a) { a.cancel(); }); dim.getAnimations().forEach(function (a) { a.cancel(); }); done(); };
   }
   // the panel is a history entry, so Back (or a swipe back on a phone) closes it instead of leaving the page
   function requestClose() { if (history.state && history.state.wx) history.back(); else hide(); }
@@ -680,6 +682,7 @@
   window.addEventListener("popstate", function () { if (cur) hide(); });
   tiles.forEach(function (t) { t.querySelector("h4 button").addEventListener("click", function () { open(t); }); });
   closeBtn.addEventListener("click", requestClose);
+  dim.addEventListener("click", requestClose);                  // clicking the dimmed page around the card closes it
   dlg.addEventListener("cancel", function (e) { e.preventDefault(); requestClose(); });
   // a link to #work-<project> opens that project
   var deep = location.hash && document.getElementById(location.hash.slice(1));
