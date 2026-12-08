@@ -672,7 +672,7 @@ dialog.lb::backdrop { background: transparent; }
 /* every work tile: text on a solid cover, the photo beside it. On hover the cover slides away from the
    photo and the photo widens into the space it leaves (the text drifts with it, over a shade).
    Regular tiles: text left. Stars (from 861px up): Sharkbite text right, UNC Gripper (flip) text left. */
-.wk { --dur: 0.75s; --ease: cubic-bezier(.37, 0, .63, 1); }   /* a slow, even ease-in-out (sine): smooth from start to finish */
+.wk { --dur: .38s; --ease: cubic-bezier(.37, 0, .63, 1); }   /* a slow, even ease-in-out (sine): smooth from start to finish */
 .wk:not(.star) { display: block; height: 232px; --cover: 54%; --reveal: 30%; --slide: -44.4%; }   /* slide = (reveal - cover) / cover */
 .wk:not(.star) .wk-img { position: absolute; top: 0; bottom: 0; right: 0; left: var(--reveal); aspect-ratio: auto; }
 .wk:not(.star) .wk-img img { position: absolute; inset: 0; }
