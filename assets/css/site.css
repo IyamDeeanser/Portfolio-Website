@@ -677,6 +677,37 @@ dialog.lb::backdrop { background: transparent; }
   .wk:hover .wk-img img { transform: scale(1.03); }
 }
 .wk:active { transform: translateY(1px); }
+/* regular tiles: all one size, text on the left over a solid cover, the photo on the right.
+   On hover the cover snaps left and the photo widens into the space it leaves (the text nudges with it). */
+.wk:not(.star) { display: block; height: 232px; --cover: 54%; --reveal: 38%; --slide: -29.6%; }   /* slide = (reveal - cover) / cover */
+.wk:not(.star) .wk-img { position: absolute; top: 0; bottom: 0; right: 0; left: var(--reveal); aspect-ratio: auto; }
+.wk:not(.star) .wk-img img { position: absolute; inset: 0; }
+.wk:not(.star) .wk-img::after {                       /* a shade so the text stays readable where it overlaps the photo */
+  content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(18 19 22 / .9), rgb(18 19 22 / 0) 45%);
+  opacity: 0; transition: opacity .32s cubic-bezier(.2, .8, .2, 1);
+}
+.wk:not(.star)::before {                              /* the cover the text sits on */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--cover); z-index: 1;
+  background: var(--bg-2); transition: transform .38s cubic-bezier(.2, .8, .2, 1), background .3s;
+}
+.wk:not(.star) .wk-body {
+  position: absolute; inset: 0; z-index: 2; padding: 1rem calc(100% - var(--cover) + 1rem) 1.05rem 1.25rem;
+  transition: transform .38s cubic-bezier(.2, .8, .2, 1);
+}
+.wk:not(.star) .wk-subt { font-size: .92rem; line-height: 1.35; }
+.wk:not(.star) .wk-sum { font-size: .9rem; }
+.wk:not(.star) .go { z-index: 3; color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) {
+  .wk:not(.star):hover { background: var(--bg-2); }
+  .wk:not(.star):hover::before { transform: translateX(var(--slide)); }
+  .wk:not(.star):hover .wk-img::after { opacity: 1; }
+  .wk:not(.star):hover .wk-body { transform: translateX(-8px); }
+  .wk:not(.star):hover .wk-img img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk:not(.star)::before, .wk:not(.star) .wk-body, .wk:not(.star) .wk-img::after { transition: none; }
+}
+
 /* highlighted stats: placeholders (XX) until the real numbers go in */
 .wk-stats { margin-top: auto; padding-top: .7rem; display: flex; flex-wrap: wrap; gap: .7rem 2.2rem; }
 .wk-stat b { display: block; font-size: clamp(1.5rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: calc(var(--k) * -0.035em); line-height: 1; white-space: nowrap; }
@@ -707,6 +738,7 @@ dialog.lb::backdrop { background: transparent; }
   .wk-grid { grid-template-columns: minmax(0, 1fr); }
   .wk-body, .wk.star .wk-body { padding: .85rem 2.6rem .9rem 1.05rem; gap: .3rem; }
   .wk.star h4 { font-size: 1.75rem; }
+  .wk:not(.star) { height: 250px; --cover: 64%; --reveal: 52%; --slide: -18.75%; }
   .wk.star .wk-stat b { font-size: 1.75rem; }
   .wk-stats { padding-top: .5rem; }
 }
