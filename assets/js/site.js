@@ -596,10 +596,12 @@
 })();
 
 /* Work projects: a tile expands into a larger card in the middle of the screen, over a dimmed page.
-   The card's box grows out of the tile's own rectangle (its contents fade in once it is nearly there), and
-   closing shrinks it back into the tile. Each tile keeps
-   its longer text and any photos in a hidden .wk-more block, which moves into the panel while it is open
-   (so photos there open in the photo viewer like everywhere else). Back (or Esc) closes it. */
+   The card's box grows out of the tile's own rectangle, and the tile's photo, company tag, title and
+   subtitle each travel from where they sit on the tile to where they sit on the card (a stand-in copy of
+   each makes the trip, cross-fading from the tile's styling to the card's), so the tile morphs into the
+   card. Closing runs the same morph backwards. Each tile keeps its longer text and any photos in a hidden
+   .wk-more block, which moves into the panel while it is open (so photos there open in the photo viewer
+   like everywhere else). Back (or Esc) closes it. */
 (function () {
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".wk"));
   if (!tiles.length || typeof HTMLDialogElement === "undefined") return;
@@ -610,7 +612,8 @@
     '</button><div class="wx-scroll" data-lenis-prevent></div></div>';
   document.body.appendChild(dlg);
   var dim = dlg.querySelector(".wx-dim"), panel = dlg.querySelector(".wx-panel"), scroller = dlg.querySelector(".wx-scroll"), closeBtn = dlg.querySelector(".wx-close");
-  var cur = null, busy = false, EASE = "cubic-bezier(.32,.72,0,1)";
+  var cur = null, busy = false, EASE = "cubic-bezier(.32,.72,0,1)", T_OPEN = 560, T_CLOSE = 460;
+  var TEXT_PROPS = ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "color", "textWrap", "display", "alignItems", "gap"];
 
   // the card's box as keyframe values; animating the box (not a scale) means nothing inside is ever stretched
   function box(r) {
@@ -638,6 +641,72 @@
     var more = scroller.querySelector(".wk-more");
     if (more) { more.hidden = true; t.appendChild(more); }
   }
+
+  /* ---- the morph ----
+     Stand-ins live inside the panel, positioned against it. The panel's box and every stand-in run on the
+     same easing and duration, so a stand-in's place on screen is exactly the straight blend of where it
+     starts and where it ends, while the panel's edge clips it the whole way. */
+  var ghosts = [];
+  function origin(r) { return { x: r.left + panel.clientLeft, y: r.top + panel.clientTop }; }   // the panel's padding box
+  function rel(r, o) { return { x: r.left - o.x, y: r.top - o.y, w: r.width, h: r.height }; }
+  function textGhost(el, r) {                        // a copy of el, styled the way it looks where it is now
+    var g = el.cloneNode(true), cs = getComputedStyle(el);
+    g.removeAttribute("id"); g.className = el.className + " wx-ghost"; g.style.visibility = "";
+    var btn = g.querySelector("button"); if (btn) btn.replaceWith.apply(btn, Array.prototype.slice.call(btn.childNodes));   // the title's button is just its text here
+    TEXT_PROPS.forEach(function (k) { g.style[k] = cs[k]; });
+    g.style.width = r.w + "px"; g.style.left = r.x + "px"; g.style.top = r.y + "px";
+    panel.appendChild(g); ghosts.push(g); return g;
+  }
+  function move(a, b, k) {                           // the transform that takes rect a's corner onto rect b's, scaled by k
+    return "translate(" + (b.x - a.x) + "px," + (b.y - a.y) + "px) scale(" + k + ")";
+  }
+  // a pair of stand-ins for one element: the "from" copy fades out as the "to" copy fades in, both on one path
+  function morphText(fromEl, fromR, toEl, toR, dur) {
+    var A = textGhost(fromEl, fromR), B = textGhost(toEl, toR);
+    // scaled by the ratio of the type sizes, so a line that wraps differently at each end still reads at the right size
+    var k = (parseFloat(getComputedStyle(toEl).fontSize) || 1) / (parseFloat(getComputedStyle(fromEl).fontSize) || 1);
+    var o = { duration: dur, easing: EASE, fill: "both" };
+    A.animate([{ transform: "none", opacity: 1 }, { opacity: 0, offset: .55 }, { transform: move(fromR, toR, k), opacity: 0 }], o);
+    B.animate([{ transform: move(toR, fromR, 1 / k), opacity: 0 }, { opacity: 0, offset: .25 }, { transform: "none", opacity: 1 }], o);
+  }
+  // the photo: a framed copy whose frame travels between the two crops, so the photo re-frames as it goes
+  function photoGhost(src, fromR, fromClip, fromTf, toR, toClip, toTf, dur) {
+    var g = document.createElement("div"); g.className = "wx-ghost wx-ghost-photo";
+    var img = src.cloneNode(); img.removeAttribute("loading"); g.appendChild(img);
+    panel.appendChild(g); ghosts.push(g);
+    var o = { duration: dur, easing: EASE, fill: "both" };
+    g.animate([
+      { left: fromR.x + "px", top: fromR.y + "px", width: fromR.w + "px", height: fromR.h + "px", clipPath: fromClip },
+      { left: toR.x + "px", top: toR.y + "px", width: toR.w + "px", height: toR.h + "px", clipPath: toClip }
+    ], o);
+    img.animate([{ transform: fromTf }, { transform: toTf }], o);
+  }
+  // how much of the tile's photo shows: its solid text cover hides part of it (and slides on hover)
+  function tileClip(t, imgR) {
+    var tr = t.getBoundingClientRect(), cs = getComputedStyle(t, "::before");
+    var w = parseFloat(cs.width), l = parseFloat(cs.left), tx = 0;
+    if (!(w > 0) || isNaN(l)) return "inset(0px 0px 0px 0px)";
+    if (cs.transform && cs.transform !== "none") tx = new DOMMatrixReadOnly(cs.transform).m41;
+    var cl = tr.left + t.clientLeft + l + tx, cr = cl + w, L = 0, R = 0;
+    if (cl <= imgR.left + 1 && cr > imgR.left) L = Math.min(imgR.width, cr - imgR.left);          // cover on the left
+    else if (cr >= imgR.right - 1 && cl < imgR.right) R = Math.min(imgR.width, imgR.right - cl);  // cover on the right
+    return "inset(0px " + Math.max(0, R) + "px 0px " + Math.max(0, L) + "px)";
+  }
+  function tileImgTf(t) { var img = t.querySelector(".wk-img img"); var v = img && getComputedStyle(img).transform; return v && v !== "none" ? v : "none"; }
+  function clearGhosts() { ghosts.forEach(function (g) { g.remove(); }); ghosts = []; }
+
+  // the matching pieces of a tile and of the open card
+  function pieces(t) {
+    var inner = scroller.querySelector(".wx-in");
+    return [
+      [t.querySelector(".wk-co"), inner && inner.querySelector(".wk-co")],
+      [t.querySelector("h4"), scroller.querySelector(".wx-title")],
+      [t.querySelector(".wk-subt"), scroller.querySelector(".wx-sub")]
+    ].filter(function (p) { return p[0] && p[1]; });
+  }
+  // what the tile shows that the card does not (its one-line summary, stats and arrow): fades out, or back in
+  function extras(t) { return Array.prototype.slice.call(t.querySelectorAll(".wk-sum, .wk-stats, .go")); }
+
   function show(t, instant) {
     if (busy || cur) return;
     busy = true; cur = t;
@@ -646,28 +715,59 @@
     if (window.__lenis) window.__lenis.stop();
     if (instant) { busy = false; return; }
     var to = panel.getBoundingClientRect(), from = t.getBoundingClientRect();
-    panel.animate([box(from), box(to)], { duration: 520, easing: EASE }).onfinish = function () { busy = false; };
+    var o0 = origin(from), o1 = origin(to);
+    // measure everything at both ends before anything moves
+    var pairs = pieces(t).map(function (p) { return [p[0], rel(p[0].getBoundingClientRect(), o0), p[1], rel(p[1].getBoundingClientRect(), o1)]; });
+    var timg = t.querySelector(".wk-img img"), hero = scroller.querySelector(".wx-hero");
+    var photo = timg && hero ? [timg, rel(timg.getBoundingClientRect(), o0), tileClip(t, timg.getBoundingClientRect()), tileImgTf(t), rel(hero.getBoundingClientRect(), o1)] : null;
+    var ex = extras(t).map(function (el) { return [el, rel(el.getBoundingClientRect(), o0)]; });
+
+    scroller.style.opacity = "0";                    // the real card shows once the stand-ins have landed on it
+    panel.animate([box(from), box(to)], { duration: T_OPEN, easing: EASE }).onfinish = function () {
+      scroller.style.opacity = ""; clearGhosts(); busy = false;
+      var more = inner.querySelector(".wk-more");
+      if (more) more.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+    };
     dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
-    inner.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
-      { duration: 460, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
-    closeBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300, fill: "backwards" });
+    if (photo) photoGhost(photo[0], photo[1], photo[2], photo[3], photo[4], "inset(0px 0px 0px 0px)", "none", T_OPEN);
+    pairs.forEach(function (p) { morphText(p[0], p[1], p[2], p[3], T_OPEN); });
+    ex.forEach(function (e) {
+      textGhost(e[0], e[1]).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "both" });
+    });
+    closeBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: T_OPEN - 200, fill: "backwards" });
   }
   function hide() {
     if (!cur || busy) return;
     busy = true;
     var t = cur;
     function done() {
-      restore(t); dlg.close(); scroller.innerHTML = "";
+      restore(t); dlg.close(); scroller.innerHTML = ""; clearGhosts(); scroller.style.opacity = "";
       panel.getAnimations().forEach(function (a) { a.cancel(); });
       if (window.__lenis) window.__lenis.start();
       cur = null; busy = false;
       t.querySelector("h4 button").focus({ preventScroll: true });
     }
-    var inner = scroller.querySelector(".wx-in");
-    if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
+    var from = panel.getBoundingClientRect(), to = t.getBoundingClientRect();
+    var o0 = origin(from), o1 = origin(to);
+    var pairs = pieces(t).map(function (p) { return [p[1], rel(p[1].getBoundingClientRect(), o0), p[0], rel(p[0].getBoundingClientRect(), o1)]; });
+    var timg = t.querySelector(".wk-img img"), hero = scroller.querySelector(".wx-hero img");
+    var photo = timg && hero ? [hero, rel(hero.parentNode.getBoundingClientRect(), o0), hero.style.transform || "none", rel(timg.getBoundingClientRect(), o1), tileClip(t, timg.getBoundingClientRect()), tileImgTf(t)] : null;
+    var ex = extras(t).map(function (el) { return [el, rel(el.getBoundingClientRect(), o1)]; });
+
+    // the card's own copy hands over to the stand-ins at once (they start exactly on top of it), and its
+    // longer text and photos fade out
+    var more = scroller.querySelector(".wk-more");
+    if (more) more.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
     closeBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
     dim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" });
-    panel.animate([box(panel.getBoundingClientRect()), box(t.getBoundingClientRect())], { duration: 420, easing: EASE, fill: "forwards" })
+    if (photo) photoGhost(photo[0], photo[1], "inset(0px 0px 0px 0px)", photo[2], photo[3], photo[4], photo[5], T_CLOSE);
+    pairs.forEach(function (p) { morphText(p[0], p[1], p[2], p[3], T_CLOSE); });
+    ex.forEach(function (e) {
+      textGhost(e[0], e[1]).animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: T_CLOSE, easing: "ease-in", fill: "both" });
+    });
+    pieces(t).forEach(function (p) { p[1].style.visibility = "hidden"; });
+    var heroBox = scroller.querySelector(".wx-hero"); if (heroBox && photo) heroBox.style.visibility = "hidden";
+    panel.animate([box(from), box(to)], { duration: T_CLOSE, easing: EASE, fill: "forwards" })
       .onfinish = function () { closeBtn.getAnimations().forEach(function (a) { a.cancel(); }); dim.getAnimations().forEach(function (a) { a.cancel(); }); done(); };
   }
   // the panel is a history entry, so Back (or a swipe back on a phone) closes it instead of leaving the page
