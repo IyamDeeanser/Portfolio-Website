@@ -679,6 +679,11 @@
     history.pushState({ wx: t.id }, "", "#" + t.id);
     show(t, instant);
   }
+  // parallax: when the card scrolls, its photo moves at half speed, so the text box below slides up over it
+  scroller.addEventListener("scroll", function () {
+    var img = scroller.querySelector(".wx-hero img");
+    if (img) img.style.transform = "translate3d(0," + (scroller.scrollTop * 0.5).toFixed(1) + "px,0)";
+  }, { passive: true });
   window.addEventListener("popstate", function () { if (cur) hide(); });
   tiles.forEach(function (t) { t.querySelector("h4 button").addEventListener("click", function () { open(t); }); });
   closeBtn.addEventListener("click", requestClose);
