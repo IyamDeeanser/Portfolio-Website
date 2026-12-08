@@ -31,13 +31,25 @@ http://localhost:8000. All old URLs still work: `projectpages/*.html` and every 
 - `assets/css/site.css`: all styles. Geist and Geist Mono are self-hosted in `assets/fonts` (SIL Open Font License).
 - `assets/img/`: original photos, linked from the photo viewer. `assets/disp/`: smaller copies of a few very large photos, used on the pages.
 
+## Work projects
+
+Portfolio has two parts: Work (internship projects) and Personal (the project tiles with their own pages).
+Each work project is an `<article class="wk">` in `index.html`, inside `<div class="wk-grid">`:
+
+- The tile shows the company tag, the title, one line (`wk-sum`) and an optional key number (`wk-fig`).
+  Add `wide` to the article's class (plus a `wk-bg` image) to make a featured tile.
+- Clicking a tile expands it to fill the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
+  the role/when/where facts and the text. Add more `<p>` paragraphs there, and photos as
+  `<figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure>`
+  (they open in the photo viewer). A link to `index.html#work-<id>` opens that project directly.
+
 ## Moving the plume
 
 If you change the engine image, update `EXIT` at the top of `assets/js/plume.js` (nozzle exit centre and radius, as fractions of the image) and the matching numbers in `.hero` and `.hero-engine` in `site.css` (`--ih`, `--ew`, and the `0.997` / `0.5017` offsets, in both `.hero-engine` and `.hero-glow`).
 
 ## Goblet tour (front page)
 
-The Goblet tour opens from the big Goblet tile in Portfolio. The tile shows the tour's first frame (`assets/goblet/poster.webp`); clicking it grows the tile into a full-screen sheet while the engine glides into place, and closing (the X, Esc or the browser's back button) shrinks it back into the tile. A link to `index.html#goblet` opens it directly. The hero's "Currently building Goblet" link opens it too: the engine throttles down and shuts off, then turns upright and flies into its place in the tour (closing flies it back and relights it). Past the last part, the tour runs straight into the Goblet page's opening screen, built from that page and laid out exactly like it, so the bottom of the tour looks just like the top of the write-up. A last scroll or two from the very bottom meets a little resistance, then the real page takes over at the same spot. On phones, drag up (a flick works too), or tap it. Without JavaScript, or with a modifier-click, the tile is a plain link to the Goblet page. Inside the sheet the tour is a pinned scene: as you scroll, your render plays from part to part, resting on each one, while a pointer and a line connect the part to its description. It is built by `assets/js/goblet.js`, and everything it needs is in the JSON inside `<script class="gx-config">` in `index.html`. The text for each stop is the `<article class="gx-step">` list just above it.
+The Goblet tour opens from the big Goblet tile in Portfolio. The tile shows the tour's first frame (`assets/goblet/poster.webp`); clicking it grows the tile into a full-screen sheet while the engine glides into place, and closing (the X, Esc or the browser's back button) shrinks it back into the tile. A link to `index.html#goblet` opens it directly. Past the last part, the tour runs straight into the Goblet page's opening screen, built from that page and laid out exactly like it, so the bottom of the tour looks just like the top of the write-up. A last scroll or two from the very bottom meets a little resistance, then the real page takes over at the same spot. On phones, drag up (a flick works too), or tap it. Without JavaScript, or with a modifier-click, the tile is a plain link to the Goblet page. Inside the sheet the tour is a pinned scene: as you scroll, your render plays from part to part, resting on each one, while a pointer and a line connect the part to its description. It is built by `assets/js/goblet.js`, and everything it needs is in the JSON inside `<script class="gx-config">` in `index.html`. The text for each stop is the `<article class="gx-step">` list just above it.
 
 Each stop has:
 - `frame`: the frame of the render the stop rests on.

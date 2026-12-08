@@ -595,3 +595,100 @@
   stage.addEventListener("pointerup", endSwipe);
   stage.addEventListener("pointercancel", endSwipe);
 })();
+
+/* Work projects: a tile expands to fill the screen.
+   The panel is full-screen from the start and is revealed by a clip-path that grows out of the tile's own
+   rectangle, so nothing inside it is ever stretched; closing shrinks it back into the tile. Each tile keeps
+   its longer text and any photos in a hidden .wk-more block, which moves into the panel while it is open
+   (so photos there open in the photo viewer like everywhere else). Back (or Esc) closes it. */
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".wk"));
+  if (!tiles.length || typeof HTMLDialogElement === "undefined") return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ICON = window.__ICONS || {};
+  var dlg = document.createElement("dialog");
+  dlg.className = "wx"; dlg.setAttribute("aria-labelledby", "wx-title");
+  dlg.innerHTML = '<div class="wx-panel"><button class="icon-btn wx-close" type="button" aria-label="Close">' + (ICON.close || "&times;") +
+    '</button><div class="wx-scroll" data-lenis-prevent></div></div>';
+  document.body.appendChild(dlg);
+  var panel = dlg.querySelector(".wx-panel"), scroller = dlg.querySelector(".wx-scroll"), closeBtn = dlg.querySelector(".wx-close");
+  var cur = null, busy = false, EASE = "cubic-bezier(.32,.72,0,1)";
+
+  function clipOf(el) {
+    var r = el.getBoundingClientRect();
+    return "inset(" + r.top + "px " + (innerWidth - r.right) + "px " + (innerHeight - r.bottom) + "px " + r.left + "px)";
+  }
+  function build(t) {
+    scroller.innerHTML = "";
+    var bg = t.querySelector(".wk-bg img");
+    if (bg) {
+      var hero = document.createElement("div"); hero.className = "wx-hero";
+      hero.appendChild(bg.cloneNode()); hero.firstChild.loading = "eager"; scroller.appendChild(hero);
+    }
+    var inner = document.createElement("div"); inner.className = "wrap wx-in";
+    inner.appendChild(t.querySelector(".wk-co").cloneNode(true));
+    var h = document.createElement("h2"); h.className = "wx-title"; h.id = "wx-title";
+    h.innerHTML = t.querySelector("h4 button").innerHTML; inner.appendChild(h);
+    var fig = t.querySelector(".wk-fig");
+    if (fig) { var f = fig.cloneNode(true); f.className = "wx-fig"; inner.appendChild(f); }
+    var more = t.querySelector(".wk-more");
+    if (more) { more.hidden = false; inner.appendChild(more); }
+    scroller.appendChild(inner);
+    return inner;
+  }
+  function restore(t) {
+    var more = scroller.querySelector(".wk-more");
+    if (more) { more.hidden = true; t.appendChild(more); }
+  }
+  function show(t, instant) {
+    if (busy || cur) return;
+    busy = true; cur = t;
+    var inner = build(t);
+    dlg.showModal(); scroller.scrollTop = 0;
+    if (window.__lenis) window.__lenis.stop();
+    if (reduce || instant) {
+      panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: instant ? 0 : 180 });
+      busy = false; return;
+    }
+    panel.animate([{ clipPath: clipOf(t) }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 560, easing: EASE })
+      .onfinish = function () { busy = false; };
+    inner.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+      { duration: 460, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    closeBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300, fill: "backwards" });
+  }
+  function hide() {
+    if (!cur || busy) return;
+    busy = true;
+    var t = cur;
+    function done() {
+      restore(t); dlg.close(); scroller.innerHTML = "";
+      panel.getAnimations().forEach(function (a) { a.cancel(); });
+      if (window.__lenis) window.__lenis.start();
+      cur = null; busy = false;
+      t.querySelector("h4 button").focus({ preventScroll: true });
+    }
+    if (reduce) { panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).onfinish = done; return; }
+    var inner = scroller.querySelector(".wx-in");
+    if (inner) inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
+    closeBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+    panel.animate([{ clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: clipOf(t) }], { duration: 440, easing: EASE, fill: "forwards" })
+      .onfinish = function () { closeBtn.getAnimations().forEach(function (a) { a.cancel(); }); done(); };
+  }
+  // the panel is a history entry, so Back (or a swipe back on a phone) closes it instead of leaving the page
+  function requestClose() { if (history.state && history.state.wx) history.back(); else hide(); }
+  function open(t, instant) {
+    if (busy || cur) return;
+    history.pushState({ wx: t.id }, "", "#" + t.id);
+    show(t, instant);
+  }
+  window.addEventListener("popstate", function () { if (cur) hide(); });
+  tiles.forEach(function (t) { t.querySelector("h4 button").addEventListener("click", function () { open(t); }); });
+  closeBtn.addEventListener("click", requestClose);
+  dlg.addEventListener("cancel", function (e) { e.preventDefault(); requestClose(); });
+  // a link to #work-<project> opens that project
+  var deep = location.hash && document.getElementById(location.hash.slice(1));
+  if (deep && deep.classList.contains("wk")) {
+    history.replaceState(null, "", location.pathname + location.search);
+    open(deep, true);
+  }
+})();

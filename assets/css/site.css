@@ -642,25 +642,74 @@ dialog.lb::backdrop { background: transparent; }
 }
 .callout:active, .back:active, .nav-links a:active, .toc a:active { opacity: .6; transition-duration: .08s; }
 
-/* ---------- work projects: a tile per company (homepage) and a page per company ---------- */
-.wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 1.6rem; }
-.wtile .tile-img { aspect-ratio: 21 / 9; }
-.wtile .tile-body { gap: .7rem; padding-bottom: 1.6rem; }
-.wtile h3 { align-items: center; gap: .7rem; }
-.wt-logo { flex: none; width: 30px; height: 30px; background: #f3f3f1; padding: 3px; object-fit: contain; }
-/* the projects, as a bullet list with a small photo per bullet (after the skills section's project chips) */
-.wt-list { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .45rem; }
-.wt-list li { display: flex; align-items: center; gap: .7rem; color: var(--text-2); font-size: .95rem; line-height: 1.35; }
-.wt-list img, .wt-list i {
-  flex: none; width: 26px; height: 26px; object-fit: cover; background: var(--bg-3); border: 1px solid var(--line);
+/* ---------- portfolio, split into Work and Personal ---------- */
+.port-sub { margin-top: clamp(2.6rem, 5vw, 3.8rem); scroll-margin-top: 96px; }
+.port-sub + .wrap { margin-top: 1.4rem; }
+#personal { margin-top: clamp(4rem, 8vw, 6rem); }
+#personal::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: 2rem; }   /* the rule spans the content, not the page padding */
+.h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 700; text-transform: uppercase; letter-spacing: calc(var(--k) * -0.03em); line-height: 1; display: flex; align-items: baseline; gap: .7rem; }
+.h3 span { font-family: var(--mono); font-size: .8rem; font-weight: 400; letter-spacing: .06em; color: var(--text-3s); }
+.sub-lead { color: var(--text-2); max-width: 60ch; margin-top: .7rem; }
+#personal .pf { margin-top: 1.3rem; }
+
+/* work: one tile per project, tagged with its company; a tile expands to fill the screen */
+.wk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wk {
+  position: relative; display: flex; flex-direction: column; min-height: 250px; overflow: hidden;
+  background: var(--bg-2); border: 1px solid var(--line); transition: border-color .3s, background .3s;
 }
-.wt-list i { display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: .62rem; color: var(--text-3s); letter-spacing: .02em; }
-@media (hover: hover) and (pointer: fine) { .wtile:hover .wt-list li { color: var(--text); } }
-@media (max-width: 860px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }
-/* company page */
-.wprose section + section { padding-top: .4rem; }
-.wnum { display: block; margin-bottom: .55rem; font-family: var(--mono); font-size: .72rem; font-weight: 400; letter-spacing: .08em; color: var(--accent); }
-.wstat { display: flex; align-items: baseline; gap: .8rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-.wstat b { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: calc(var(--k) * -0.035em); line-height: 1; color: var(--text); white-space: nowrap; }
-.wstat b sup { font-size: .5em; vertical-align: .9em; letter-spacing: 0; }
-.wstat span { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3s); }
+.wk.wide { grid-column: span 2; }
+.wk-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: 1.25rem 2.8rem 1.4rem 1.4rem; }
+.wk-co { display: flex; align-items: center; gap: .55rem; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3s); }
+.wk-co img { flex: none; width: 20px; height: 20px; padding: 2px; object-fit: contain; background: #f3f3f1; }
+.wk h4 { margin: .35rem 0 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
+.wk h4 button { all: unset; cursor: pointer; }
+.wk h4 button::after { content: ""; position: absolute; inset: 0; z-index: 2; }        /* the whole tile is the button */
+.wk h4 button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+.wk-sum { color: var(--text-2); font-size: .95rem; line-height: 1.45; max-width: 46ch; }
+.wk-fig { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+.wk-fig b { font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 500; letter-spacing: calc(var(--k) * -0.035em); line-height: 1; white-space: nowrap; }
+.wk-fig b sup, .wx-fig b sup { font-size: .5em; vertical-align: .9em; letter-spacing: 0; }
+.wk-fig span { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3s); }
+.wk .go { position: absolute; right: 1.1rem; bottom: 1.2rem; z-index: 1; color: var(--text-3); transition: color .2s, translate .3s var(--ease); }
+/* the two wide tiles carry the company's photo, faded into the tile so the text stays on a solid ground */
+.wk-bg { position: absolute; inset: 0 0 0 38%; }
+.wk-bg img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.wk-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg-2) 0%, rgb(18 19 22 / .72) 30%, rgb(18 19 22 / .15) 75%); }
+.wk.wide .wk-body { max-width: 64%; }
+.wk.wide h4 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+@media (hover: hover) and (pointer: fine) {
+  .wk:hover { border-color: var(--line-2); background: var(--bg-3); }
+  .wk:hover .go { color: var(--text); translate: 2px -2px; }
+  .wk:hover .wk-bg img { transform: scale(1.03); }
+}
+.wk:active { transform: translateY(1px); }
+@media (max-width: 1000px) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .wk-grid { grid-template-columns: minmax(0, 1fr); }
+  .wk.wide { grid-column: auto; }
+  .wk { min-height: 0; }
+  .wk-bg { inset: 0; }
+  .wk-bg::after { background: linear-gradient(0deg, var(--bg-2) 30%, rgb(18 19 22 / .55)); }
+  .wk.wide .wk-body { max-width: none; padding-top: 7.5rem; }
+}
+
+/* the expanded tile: a full-screen panel that grows out of the tile it came from */
+.wx { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
+.wx::backdrop { background: transparent; }
+.wx-panel { position: absolute; inset: 0; background: var(--bg-2); }
+.wx-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.wx-close { position: absolute; top: 16px; right: 16px; z-index: 3; background: rgb(18 19 22 / .8); }
+.wx-hero { height: clamp(220px, 38vh, 420px); overflow: hidden; background: var(--bg-3); }
+.wx-hero img { width: 100%; height: 100%; object-fit: cover; }
+.wx-in { padding-top: clamp(4.5rem, 9vh, 6.5rem); padding-bottom: clamp(4rem, 10vh, 7rem); max-width: 920px; }
+.wx-hero + .wx-in { padding-top: 2.4rem; }
+.wx-title { margin-top: 1rem; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; text-transform: uppercase; letter-spacing: calc(var(--k) * -0.04em); line-height: .95; text-wrap: balance; }
+.wx-fig { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; margin-top: 1.8rem; }
+.wx-fig b { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 500; letter-spacing: calc(var(--k) * -0.04em); line-height: 1; }
+.wx-fig span { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3s); }
+.wx .wk-more { display: grid; gap: 1.25rem; }
+.wx .wk-more .facts { margin-top: 2rem; }
+.wx .wk-more > p { color: var(--text-2); font-size: 1.08rem; line-height: 1.65; max-width: 66ch; }
+.wx .wk-more .media { margin: .6rem 0 0; }
+.wx .wk-more .media img { width: 100%; height: auto; display: block; }
