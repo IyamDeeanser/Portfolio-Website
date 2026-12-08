@@ -43,10 +43,13 @@ Each work project is an `<article class="wk">` in `index.html`, inside `<div cla
   the photo on the right. Until a star has its photo, `<div class="wk-img wk-img-tbd"><span>Photo</span></div>` holds its place.
 - Highlighted stats: each `<p class="wk-stat"><b>XX</b><span>Stat label</span></p>` inside `wk-stats` (stars have two).
   Replace the XX and the label, or delete a stat you don't want. They show on the tile and in the expanded view.
-- Clicking a tile expands it to fill the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
+- Clicking a tile expands it into a larger card in the middle of the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
   the role/when/where facts and the text. Add more `<p>` paragraphs there, and photos as
   `<figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure>`
-  (they open in the photo viewer). A link to `index.html#work-<id>` opens that project directly.
+  (they open in the photo viewer, and sit two to a row in the card). A link to `index.html#work-<id>` opens that project directly.
+
+`index.html` is wrapped to at most 225 characters a line. Some lines end in an odd place, like `</a` with the `>` on the next line:
+that is deliberate, because a line break there would otherwise add a visible space between the two pieces.
 
 ## Moving the plume
 

@@ -1,233 +1,1067 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Timothy Cai</title><meta name="description" content="A record of cool stuff I&#x27;ve made: fast, loud, or complicated"><meta property="og:type" content="website"><meta property="og:site_name" content="Timothy Cai"><meta property="og:title" content="Timothy Cai"><meta property="og:description" content="A record of cool stuff I&#x27;ve made: fast, loud, or complicated"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#0a0b0d"><link rel="icon" href="assets/img/favicon.png"><link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.css?v=1964a3e3"><script>(function(d){try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")){d.classList.add("ign-pre");setTimeout(function(){d.classList.add("ign-lit")},4500)}}catch(e){}})(document.documentElement)</script></head><body><span id="top-sentinel" style="position:absolute;top:0;height:1px;width:1px"></span><header class="nav"><div class="wrap"><a class="brand" href="#" aria-label="Timothy Cai, home"><span class="brand-mark" aria-hidden="true">蔡</span><span class="brand-name">Timothy Cai</span></a><nav class="nav-links" aria-label="Primary"><div class="nav-sec"><a href="#about" data-sec="about">About</a><a href="#experience" data-sec="experience">Experience</a><a href="#portfolio" data-sec="portfolio">Portfolio</a><a href="#skills" data-sec="skills">Skills</a><span class="nav-ind" aria-hidden="true"></span></div><a class="pill solid small" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener">Résumé</a></nav></div></header><nav class="loc" aria-hidden="true"><a href="#about" data-loc="about" tabindex="-1"><i></i><span>About</span></a><a href="#experience" data-loc="experience" tabindex="-1"><i></i><span>Experience</span></a><a href="#portfolio" data-loc="portfolio" tabindex="-1"><i></i><span>Portfolio</span></a><a href="#skills" data-loc="skills" tabindex="-1"><i></i><span>Skills</span></a><a href="#contact" data-loc="contact" tabindex="-1"><i></i><span>Contact</span></a></nav><main>
-<section class="hero" aria-labelledby="hero-title">
-  <img class="hero-engine" src="assets/hero/goblet-hero-side.webp" width="2219" height="572" alt="The Goblet rocket engine, lying on its side, firing">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-dark" aria-hidden="true"></div>
-  <canvas class="plume" aria-hidden="true"></canvas>
-  <p class="telemetry mono" aria-hidden="true"><span class="dot"></span><span data-tl-state></span><span class="tl-sep">&middot;</span><span>Throttle <b data-tl-thr>100%</b></span></p>
-  <a class="callout" href="projectpages/goblet.html"><span>Currently building</span><b>Goblet <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></b></a>
-  <div class="hero-copy">
-    <h1 id="hero-title">Timothy Cai</h1>
-    <div class="hero-sub">
-      <p>Mechatronics Engineering student designing and building everything cool.</p>
-      <div class="cta"><a class="pill skip" href="#projects">Skip to portfolio <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a><a class="pill line" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener">Résumé</a></div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Timothy Cai</title>
+    <meta name="description" content="A record of cool stuff I&#x27;ve made: fast, loud, or complicated" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Timothy Cai" />
+    <meta property="og:title" content="Timothy Cai" />
+    <meta property="og:description" content="A record of cool stuff I&#x27;ve made: fast, loud, or complicated" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="icon" href="assets/img/favicon.png" />
+    <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css?v=1964a3e3" />
+    <script>
+      (function (d) {
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+          if (!location.hash && !(nav && nav.type === "back_forward")) {
+            d.classList.add("ign-pre");
+            setTimeout(function () {
+              d.classList.add("ign-lit");
+            }, 4500);
+          }
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <span id="top-sentinel" style="position: absolute; top: 0; height: 1px; width: 1px"></span>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="#" aria-label="Timothy Cai, home"><span class="brand-mark" aria-hidden="true">蔡</span><span class="brand-name">Timothy Cai</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <div class="nav-sec">
+            <a href="#about" data-sec="about">About</a><a href="#experience" data-sec="experience">Experience</a><a href="#portfolio" data-sec="portfolio">Portfolio</a><a href="#skills" data-sec="skills">Skills</a
+            ><span class="nav-ind" aria-hidden="true"></span>
+          </div>
+          <a class="pill solid small" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener">Résumé</a>
+        </nav>
+      </div>
+    </header>
+    <nav class="loc" aria-hidden="true">
+      <a href="#about" data-loc="about" tabindex="-1"><i></i><span>About</span></a
+      ><a href="#experience" data-loc="experience" tabindex="-1"><i></i><span>Experience</span></a
+      ><a href="#portfolio" data-loc="portfolio" tabindex="-1"><i></i><span>Portfolio</span></a
+      ><a href="#skills" data-loc="skills" tabindex="-1"><i></i><span>Skills</span></a
+      ><a href="#contact" data-loc="contact" tabindex="-1"><i></i><span>Contact</span></a>
+    </nav>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-engine" src="assets/hero/goblet-hero-side.webp" width="2219" height="572" alt="The Goblet rocket engine, lying on its side, firing" />
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-dark" aria-hidden="true"></div>
+        <canvas class="plume" aria-hidden="true"></canvas>
+        <p class="telemetry mono" aria-hidden="true">
+          <span class="dot"></span><span data-tl-state></span><span class="tl-sep">&middot;</span><span>Throttle <b data-tl-thr>100%</b></span>
+        </p>
+        <a class="callout" href="projectpages/goblet.html"
+          ><span>Currently building</span
+          ><b
+            >Goblet
+            <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></b
+        ></a>
+        <div class="hero-copy">
+          <h1 id="hero-title">Timothy Cai</h1>
+          <div class="hero-sub">
+            <p>Mechatronics Engineering student designing and building everything cool.</p>
+            <div class="cta">
+              <a class="pill skip" href="#projects"
+                >Skip to portfolio
+                <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z" /></svg></a
+              ><a class="pill line" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener">Résumé</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div class="reveal">
+            <h2 class="h2" id="about-title">About Me</h2>
+            <p class="statement">
+              I&rsquo;m a Mechatronics Engineering student with over 32 months of professional engineering experience.
+              <span>I love designing and building hardware, electronics, and software systems, both in my free time and for work.</span>
+            </p>
+            <div class="about-actions">
+              <a class="pill solid" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path
+                    d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8
+                       8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z" /></svg
+                >Résumé</a
+              >
+            </div>
+          </div>
+          <figure class="ph about-portrait reveal"><img src="assets/disp/aboutme.webp" width="1350" height="1800" alt="Timothy Cai in the cockpit of a jet aircraft" loading="lazy" decoding="async" /></figure>
+          <figure class="ph about-fire reveal"><img src="assets/img/aboutme-banner.webp" width="3839" height="1958" alt="A fireball at a propellant test" loading="lazy" decoding="async" /></figure>
+        </div>
+      </section>
+      <section class="sec" id="experience" aria-labelledby="exp-title">
+        <div class="wrap rail-head reveal">
+          <div>
+            <h2 class="h2" id="exp-title">Experience</h2>
+            <p class="rail-lead">I&rsquo;ve worked in 6 different engineering roles since 2023, from in-space propulsion to nuclear medicine to semiconductor manufacturing.</p>
+          </div>
+          <div class="rail-btns">
+            <button class="icon-btn" type="button" data-rail="prev" aria-label="Previous role" disabled>
+              <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z" />
+              </svg></button
+            ><button class="icon-btn" type="button" data-rail="next" aria-label="Next role">
+              <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail-outer">
+          <ol class="rail" id="exp-rail" tabindex="0" aria-label="Work experience timeline, newest first">
+            <li class="tl now future" style="display: none">
+              <!-- Neuralink: hidden for now; delete the style to show it again -->
+              <div class="tl-head">
+                <span class="tl-year">2027</span><span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2027-06">Jun to Sep 2027</time><span>4 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/neuralink-banner.webp" width="1584" height="672" alt="Neuralink" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/Neuralink.webp" width="2000" height="2000" alt="Neuralink logo" loading="lazy" decoding="async" />
+                    <h3>Neuralink<span>Mechanical Intern</span></h3>
+                  </div>
+                  <p>Upcoming Internship!</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl now">
+              <div class="tl-head">
+                <span class="tl-year">2026</span><span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2026-05">May to Aug 2026</time><span>4 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/RL-banner.webp" width="1639" height="857" alt="Rocket Lab" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/RL.webp" width="225" height="225" alt="Rocket Lab logo" loading="lazy" decoding="async" />
+                    <h3>Rocket Lab<span>Development Intern</span></h3>
+                  </div>
+                  <p>Engineered and tested in-space propulsion hardware (mostly injectors), as well as quality control processes.</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl">
+              <div class="tl-head">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2026-01">Jan to Apr 2026</time><span>4 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/ro-banner.webp" width="2513" height="1100" alt="Reflect Orbital" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/RO.webp" width="800" height="470" alt="Reflect Orbital logo" loading="lazy" decoding="async" />
+                    <h3>Reflect Orbital<span>Mechanical Intern</span></h3>
+                  </div>
+                  <p>Designed, qualified, and integrated spacecraft hardware for the biggest solar sail and mirror in the world.</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl">
+              <div class="tl-head">
+                <span class="tl-year">2025</span><span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2025-04">Apr to Aug 2025</time><span>5 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/atomic-banner.webp" width="1200" height="746" alt="Atomic Semi" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/atomic.webp" width="400" height="400" alt="Atomic Semi logo" loading="lazy" decoding="async" />
+                    <h3>Atomic Semi<span>Mechanical Intern</span></h3>
+                  </div>
+                  <p>Developed and deployed 5 projects, including a novel non-contact “tractor beam” for wafer handling and a performant, cost-effective, automated vacuum valve.</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl">
+              <div class="tl-head">
+                <span class="tl-year">2024</span><span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2024-05">May to Dec 2024</time><span>8 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/artms-banner.webp" width="992" height="702" alt="ARTMS Inc." loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/ARTMS.webp" width="512" height="512" alt="ARTMS Inc. logo" loading="lazy" decoding="async" />
+                    <h3>ARTMS Inc.<span>Mechatronics Intern</span></h3>
+                  </div>
+                  <p>Designed and manufactured components for a cyclotron-based isotope production system, conducting validation tests in-lab and building tools for streamlining production processes.</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl">
+              <div class="tl-head">
+                <span class="tl-year">2023</span><span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2023-08">Aug 2023 to May 2024</time><span>9 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/disc-banner.webp" width="2520" height="1326" alt="D.I. Self-Composites" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/DISC.webp" width="200" height="200" alt="D.I. Self-Composites logo" loading="lazy" decoding="async" />
+                    <h3>D.I. Self-Composites<span>Mechatronics Design Intern</span></h3>
+                  </div>
+                  <p>Built a full-featured printing solution for the novel printing tech of DISC, including kinematics system, firmware, and slicer compatibility.</p>
+                </div>
+              </article>
+            </li>
+            <li class="tl">
+              <div class="tl-head">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <p class="tl-date"><time datetime="2023-05">May to Sep 2023</time><span>5 mo</span></p>
+              </div>
+              <article class="job">
+                <div class="job-img"><img src="assets/img/timeline/banners/powertech-banner.webp" width="4460" height="2265" alt="Powertech Laboratories" loading="lazy" decoding="async" /></div>
+                <div class="job-body">
+                  <div class="job-top">
+                    <img class="job-logo" src="assets/img/timeline/icons/powertech.webp" width="200" height="200" alt="Powertech Laboratories logo" loading="lazy" decoding="async" />
+                    <h3>Powertech Laboratories<span>Engineering Technician</span></h3>
+                  </div>
+                  <p>Conducted high-pressure tests on hydrogen vessels and components, and developed a heating system to increase testing capabilities.</p>
+                </div>
+              </article>
+            </li>
+          </ol>
+          <div class="rail-bar" role="scrollbar" aria-controls="exp-rail" aria-orientation="horizontal" aria-label="Scroll through roles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+            <span class="rail-thumb"></span>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="portfolio" aria-labelledby="port-title">
+        <div class="wrap port-head reveal" id="projects">
+          <h2 class="h2" id="port-title">Portfolio</h2>
+          <p class="lead">Come check out my projects!</p>
+        </div>
+        <div class="wrap port-sub reveal" id="work">
+          <h3 class="h3">Work <span>8</span></h3>
+          <p class="sub-lead">Projects from my various internships!</p>
+        </div>
+        <div class="wrap">
+          <div class="wk-grid">
+            <article class="wk star reveal" id="work-sharkbite">
+              <div class="wk-img"><img src="assets/img/work/sharkbite.webp" width="2000" height="1500" alt="Sharkbite" style="object-position: 50% 45%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Reflect Orbital</p>
+                <h4><button type="button" aria-haspopup="dialog">&ldquo;Sharkbite&rdquo;</button></h4>
+                <p class="wk-subt">Boundary condition device</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Reflect Orbital</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>Jan to Apr 2026</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>Hawthorne, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <figure class="media">
+                  <a href="assets/img/work/sharkbite-2.webp" data-lb data-alt="Two spacecraft in the Reflect Orbital lab"
+                    ><img src="assets/img/work/sharkbite-2.webp" width="2000" height="1278" alt="Two spacecraft in the Reflect Orbital lab" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk star flip reveal" id="work-unc-gripper">
+              <div class="wk-img"><img src="assets/img/work/unc-gripper.webp" width="2000" height="1133" alt="UNC Gripper" style="object-position: 50% 0%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Atomic Semi</p>
+                <h4><button type="button" aria-haspopup="dialog">UNC Gripper</button></h4>
+                <p class="wk-subt">Ultrasonic Non-Contact Gripper (Tractor Beam)</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Atomic Semi</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>May to Aug 2025</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>San Francisco, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-boom-cap-hdrms">
+              <div class="wk-img"><img src="assets/img/work/boom-cap-hdrms.webp" width="1500" height="2000" alt="Boom Cap HDRMs" style="object-position: 50% 24%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Reflect Orbital</p>
+                <h4><button type="button" aria-haspopup="dialog">Boom Cap HDRMs</button></h4>
+                <p class="wk-subt">Main Payload Retainment</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Reflect Orbital</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>Jan to Apr 2026</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>Hawthorne, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-gse">
+              <div class="wk-img"><img src="assets/img/work/gse.webp" width="1600" height="2133" alt="GSE" style="object-position: 50% 58%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Reflect Orbital</p>
+                <h4><button type="button" aria-haspopup="dialog">GSE</button></h4>
+                <p class="wk-subt">Spider (custom vehicle assembly hardware) and Qual vehicle</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Reflect Orbital</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>Jan to Apr 2026</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>Hawthorne, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-vacuum-valve">
+              <div class="wk-img"><img src="assets/img/work/vacuum-valve.webp" width="1500" height="1989" alt="Vacuum Valve" style="object-position: 50% 56%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Atomic Semi</p>
+                <h4><button type="button" aria-haspopup="dialog">Vacuum Valve</button></h4>
+                <p class="wk-subt">KF-16 Valve</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Atomic Semi</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>May to Aug 2025</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>San Francisco, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <figure class="media">
+                  <a href="assets/img/work/vacuum-valve-2.webp" data-lb data-alt="Vacuum valve parts and tools laid out"
+                    ><img src="assets/img/work/vacuum-valve-2.webp" width="2000" height="1481" alt="Vacuum valve parts and tools laid out" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-ald-lid">
+              <div class="wk-img"><img src="assets/img/work/ald-lid.webp" width="2000" height="1500" alt="ALD Lid" style="object-position: 40% 38%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Atomic Semi</p>
+                <h4><button type="button" aria-haspopup="dialog">ALD Lid</button></h4>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Atomic Semi</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>May to Aug 2025</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>San Francisco, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-precursor-fill-station">
+              <div class="wk-img"><img src="assets/img/work/precursor-fill-station.webp" width="1500" height="2000" alt="Precursor Fill Station" style="object-position: 50% 40%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />Atomic Semi</p>
+                <h4><button type="button" aria-haspopup="dialog">Precursor Fill Station</button></h4>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechanical Intern, Atomic Semi</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>May to Aug 2025</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>San Francisco, CA</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+            <article class="wk reveal" id="work-artms-support-hardware">
+              <div class="wk-img"><img src="assets/img/work/artms-support-hardware.webp" width="1500" height="2000" alt="ARTMS Support Hardware" style="object-position: 50% 45%" loading="lazy" decoding="async" /></div>
+              <div class="wk-body">
+                <p class="wk-co"><img src="assets/img/timeline/icons/ARTMS.webp" width="20" height="20" alt="" loading="lazy" decoding="async" />ARTMS</p>
+                <h4><button type="button" aria-haspopup="dialog">Support Hardware</button></h4>
+                <p class="wk-subt">Leak Test and Recycling Station</p>
+                <p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p>
+                <div class="wk-stats">
+                  <p class="wk-stat"><b>XX</b><span>Stat label</span></p>
+                </div>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg
+              ></span>
+              <div class="wk-more" hidden>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Role</span>
+                    <p>Mechatronics Intern, ARTMS</p>
+                  </div>
+                  <div class="fact">
+                    <span>When</span>
+                    <p>May to Dec 2024</p>
+                  </div>
+                  <div class="fact">
+                    <span>Where</span>
+                    <p>Burnaby, BC</p>
+                  </div>
+                </div>
+                <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <figure class="media">
+                  <a href="assets/img/work/artms-support-hardware-2.webp" data-lb data-alt="Close-up of the test fixture and its fittings"
+                    ><img src="assets/img/work/artms-support-hardware-2.webp" width="2000" height="1500" alt="Close-up of the test fixture and its fittings" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <figure class="media">
+                  <a href="assets/img/work/artms-support-hardware-3.webp" data-lb data-alt="Wiring inside a 3D-printed enclosure"
+                    ><img src="assets/img/work/artms-support-hardware-3.webp" width="1500" height="2000" alt="Wiring inside a 3D-printed enclosure" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <figure class="media">
+                  <a href="assets/img/work/artms-support-hardware-5.webp" data-lb data-alt="Breadboard wired to the back of the orange station"
+                    ><img src="assets/img/work/artms-support-hardware-5.webp" width="1500" height="2000" alt="Breadboard wired to the back of the orange station" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <figure class="media">
+                  <a href="assets/img/work/artms-support-hardware-4.webp" data-lb data-alt="Orange 3D-printed station on a workbench"
+                    ><img src="assets/img/work/artms-support-hardware-4.webp" width="2000" height="1500" alt="Orange 3D-printed station on a workbench" loading="lazy" decoding="async"
+                  /></a>
+                </figure>
+                <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="wrap port-sub reveal" id="personal">
+          <h3 class="h3">Personal <span>8</span></h3>
+          <div class="pf" role="group" aria-label="Show projects by type">
+            <button type="button" data-f="all" aria-pressed="true">All<span>8</span></button><button type="button" data-f="rockets" aria-pressed="false">Rockets<span>5</span></button
+            ><button type="button" data-f="engines" aria-pressed="false">Engines<span>3</span></button><button type="button" data-f="hardware" aria-pressed="false">Hardware<span>7</span></button
+            ><button type="button" data-f="electronics" aria-pressed="false">Electronics<span>4</span></button><button type="button" data-f="software" aria-pressed="false">Software<span>3</span></button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-pf-status></p>
+        </div>
+        <div class="wrap">
+          <div class="bento">
+            <a data-tags="rockets engines hardware" class="tile big tour reveal" id="goblet" href="projectpages/goblet.html" aria-haspopup="dialog"
+              ><div class="tile-img">
+                <img src="assets/goblet/poster.webp" width="864" height="1080" alt="Render of the Goblet thrust assembly" loading="lazy" decoding="async" /><span class="tour-cue"
+                  ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                    <path
+                      d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83
+                         88Z" /></svg
+                  >Take the tour</span
+                >
+              </div>
+              <div class="tile-body">
+                <div class="meta"><span class="wip">In Progress</span></div>
+                <h3>Goblet <small>N₂O/Isopropyl Flight Engine</small></h3>
+                <div class="stats">
+                  <div><b class="mono">3.5</b><span>kN thrust</span></div>
+                  <div><b class="mono">54</b><span>cooling channels</span></div>
+                </div>
+                <ul class="hl-list">
+                  <li>DMLS Chamber Printed</li>
+                  <li class="sk">Rapid design, simulation, and DFMA</li>
+                </ul>
+              </div></a
+            ><a data-tags="rockets hardware electronics software" class="tile reveal" href="projectpages/scalable_tvc.html"
+              ><div class="tile-img"><img src="assets/disp/portfolio/First%20Flight.webp" width="1800" height="1006" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Complete</span></div>
+                <h3>Scalable Thrust Vector Control</h3>
+                <ul class="hl-list">
+                  <li>Canada-Wide Science Fair Grand Winner</li>
+                  <li>International Science and Engineering Fair Finalist</li>
+                  <li class="sk">Control systems, iterative design, 3D printing, electronics design, and paper writing.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="hardware electronics software" class="tile reveal" href="projectpages/rotasat.html"
+              ><div class="tile-img"><img src="assets/img/portfolio/RotaSatCover.webp" width="2685" height="1831" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Complete</span></div>
+                <h3>RotaSat</h3>
+                <ul class="hl-list">
+                  <li>Canadian Satellite Competition Winner</li>
+                  <li>ESA Cansat Best Report</li>
+                  <li class="sk">Team management/logistics, hardware CAD/simulation, outreach, and project organization.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="rockets hardware electronics" class="tile wide reveal" href="projectpages/crater.html"
+              ><div class="tile-img"><img src="assets/img/portfolio/cratercover3.webp" width="3328" height="1280" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Complete</span></div>
+                <h3>Crater <small>Supersonic Certification Rocket</small></h3>
+                <div class="stats">
+                  <div><b class="mono">1280</b><span>km/hr top speed</span></div>
+                  <div><b class="mono">2.8</b><span>km apogee</span></div>
+                </div>
+                <ul class="hl-list">
+                  <li>Level 2 High Power Certification</li>
+                  <li class="sk">Systems design, metal 3D printing, surface mount electronics, and machining.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="hardware electronics software" class="tile reveal" href="projectpages/disc.html"
+              ><div class="tile-img"><img src="assets/disp/portfolio/DISCCover.webp" width="1800" height="1350" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Complete</span></div>
+                <h3>DISC-A <small>Printer Kinematics System</small></h3>
+                <ul class="hl-list">
+                  <li class="sk">Rapid prototyping, hands-on manufacturing, 3D printing.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="rockets engines hardware" class="tile reveal" href="projectpages/copilot.html"
+              ><div class="tile-img"><img src="assets/img/portfolio/CopilotCover.webp" width="3840" height="1876" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Complete</span></div>
+                <h3>Copilot Engine</h3>
+                <ul class="hl-list">
+                  <li>Successful Static Fire</li>
+                  <li class="sk">Test procedure development, integration, and post-test analysis.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="rockets engines hardware" class="tile wide reveal" href="projectpages/ufe.html"
+              ><div class="tile-img"><img src="assets/img/portfolio/UFECover.webp" width="1474" height="831" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="wip">In Progress</span></div>
+                <h3>UFE <small>KeroLOX Rocket Engine</small></h3>
+                <ul class="hl-list">
+                  <li>Successful Wet Dress Rehearsal</li>
+                  <li>Successful Test Campaign</li>
+                  <li class="sk">Design calculations, fabrication, and systematic testing.</li>
+                </ul>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span></a
+            ><a data-tags="" class="tile strip reveal" href="projectpages/moreprojects.html"
+              ><div class="tile-img"><img src="assets/img/portfolio/MiscCover.webp" width="1200" height="630" alt="" loading="lazy" decoding="async" /></div>
+              <div class="tile-body">
+                <div class="meta"><span class="">Miscellaneous</span></div>
+                <h3>More Projects</h3>
+              </div>
+              <span class="go"
+                ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></span
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="sec" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <h2 class="h2 reveal" id="skills-title">Skills</h2>
+          <p class="lead reveal">Through my work and project experiences, I&rsquo;ve picked up skills and expertise in multiple areas, from electronics design, to coding, to CAD modelling.</p>
+          <div class="sk">
+            <div class="sk-tier reveal">
+              <p class="sk-yrs"><b class="mono">5</b><span>years</span></p>
+              <div class="sk-item">
+                <h3>CAD &amp; 3D Design</h3>
+                <p class="sk-tools">SOLIDWORKS, Onshape, NX, GD&amp;T</p>
+                <div class="sk-used">
+                  <a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async" />Goblet</a
+                  ><a href="projectpages/crater.html"><img src="assets/img/portfolio/CraterCoverHQ.webp" alt="" loading="lazy" decoding="async" />Crater</a
+                  ><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async" />RotaSat</a
+                  ><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async" />Scalable TVC</a
+                  ><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async" />DISC-A</a>
+                </div>
+              </div>
+              <div class="sk-item">
+                <h3>Rapid Prototyping</h3>
+                <p class="sk-tools">DFMA for FDM, SLA and DMLS printing</p>
+                <div class="sk-used">
+                  <a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async" />Scalable TVC</a
+                  ><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async" />RotaSat</a>
+                </div>
+              </div>
+            </div>
+            <div class="sk-tier reveal">
+              <p class="sk-yrs"><b class="mono">4</b><span>years</span></p>
+              <div class="sk-item">
+                <h3>Machining &amp; Fab</h3>
+                <p class="sk-tools">400+ hours on mill, lathe and waterjet, CAM</p>
+                <div class="sk-used">
+                  <a href="projectpages/crater.html"><img src="assets/img/portfolio/CraterCoverHQ.webp" alt="" loading="lazy" decoding="async" />Crater</a
+                  ><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async" />DISC-A</a
+                  ><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async" />UFE</a>
+                </div>
+              </div>
+              <div class="sk-item">
+                <h3>Simulation &amp; Analysis</h3>
+                <p class="sk-tools">FEA and CFD (fluids and thermal)</p>
+                <div class="sk-used">
+                  <a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async" />Goblet</a
+                  ><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async" />UFE</a>
+                </div>
+              </div>
+            </div>
+            <div class="sk-tier reveal">
+              <p class="sk-yrs"><b class="mono">3</b><span>years</span></p>
+              <div class="sk-item">
+                <h3>Coding</h3>
+                <p class="sk-tools">C++, Python, control algorithms, test automation</p>
+                <div class="sk-used">
+                  <a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async" />Scalable TVC</a
+                  ><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async" />RotaSat</a
+                  ><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async" />DISC-A</a>
+                </div>
+              </div>
+              <div class="sk-item">
+                <h3>Electronics Design</h3>
+                <p class="sk-tools">KiCAD, EAGLE, sensors and DAQ, PCB assembly</p>
+                <div class="sk-used">
+                  <a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async" />Scalable TVC</a
+                  ><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async" />RotaSat</a>
+                </div>
+              </div>
+            </div>
+            <div class="sk-tier reveal">
+              <p class="sk-yrs"><b class="mono">2</b><span>years</span></p>
+              <div class="sk-item">
+                <h3>Fluid &amp; Vacuum Systems</h3>
+                <p class="sk-tools">Swagelok and Festo plumbing, Coriolis flow metering, helium leak checking</p>
+                <div class="sk-used">
+                  <a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async" />Goblet</a
+                  ><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async" />UFE</a
+                  ><a href="projectpages/copilot.html"><img src="assets/img/portfolio/CopilotCover.webp" alt="" loading="lazy" decoding="async" />Copilot</a>
+                </div>
+              </div>
+              <div class="sk-item">
+                <h3>Test &amp; Validation</h3>
+                <p class="sk-tools">Test automation, sensors and DAQ, qualification and vibration testing</p>
+                <div class="sk-used">
+                  <a href="projectpages/copilot.html"><img src="assets/img/portfolio/CopilotCover.webp" alt="" loading="lazy" decoding="async" />Copilot</a
+                  ><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async" />UFE</a
+                  ><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async" />Scalable TVC</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 class="h2 reveal" id="contact-title">Have questions or want to chat about projects?</h2>
+        <p class="lead reveal">Feel free to connect with me!</p>
+        <div class="about-actions reveal">
+          <a class="pill solid" href="https://www.linkedin.com/in/timothycai42/" target="_blank" rel="noopener"
+            ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+              <path
+                d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0
+                   0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" /></svg
+            >LinkedIn</a
+          >
+          <a class="pill line" href="mailto:timothycai2004@gmail.com" title="timothycai2004@gmail.com"
+            ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" /></svg
+            >Email</a
+          >
+          <a class="pill line" href="https://github.com/IyamDeeanser?tab=repositories" target="_blank" rel="noopener"
+            ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+              <path
+                d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0
+                   0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16
+                   0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81
+                   43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1
+                   200,104Z" /></svg
+            >GitHub</a
+          >
+        </div>
+        <div class="foot"><span>&copy; 2026 Timothy Cai</span><a href="#" style="color: inherit">Back to top</a></div>
+      </div>
+    </section>
+    <div class="gx-sheet" role="dialog" aria-modal="true" aria-label="Goblet tour">
+      <div class="gx-scroll" data-lenis-prevent>
+        <div class="gx-track">
+          <div class="gx" style="--n: 7">
+            <div class="gx-pin">
+              <div class="gx-stage">
+                <img class="gx-still" src="assets/goblet/poster.webp" width="864" height="1080" alt="Render of the Goblet thrust assembly" loading="lazy" />
+                <canvas class="gx-canvas" aria-hidden="true"></canvas>
+              </div>
+              <svg class="gx-lead" aria-hidden="true">
+                <polyline points="0,0 0,0 0,0" />
+                <circle class="a" r="5" />
+                <circle class="b" r="2.5" />
+              </svg>
+              <div class="gx-side">
+                <div class="gx-top">
+                  <span class="eyebrow">Now building</span>
+                  <h3 class="gx-title">Goblet</h3>
+                </div>
+                <div class="gx-copy">
+                  <article class="gx-step on" data-i="0">
+                    <span class="gx-n mono">00&nbsp;&nbsp;Overview</span>
+                    <h4>A regeneratively cooled flight engine</h4>
+                    <p>
+                      Goblet is one of the first regeneratively cooled flight engines in Canada, including both professionals and amateurs. It has to make 3.5 kN from a 3 inch chamber at an order of magnitude less mass than
+                      my previous engines, and survive multiple firings without damage.
+                    </p>
+                    <div class="figs">
+                      <div class="fig"><b class="mono">3.5 kN</b><span>thrust</span></div>
+                      <div class="fig"><b class="mono">1-2 kg</b><span>target mass</span></div>
+                    </div>
+                  </article>
+                  <article class="gx-step" data-i="1">
+                    <span class="gx-n mono">01&nbsp;&nbsp;Lower Bulkhead</span>
+                    <h4>Where the vehicle meets the engine</h4>
+                    <p>The bulkhead is an integral part of the thrust assembly and brings both propellant feeds down from the tanks. It caps the bottom of the tanks and holds both fuel and oxidizer tubes.</p>
+                  </article>
+                  <article class="gx-step" data-i="2">
+                    <span class="gx-n mono">02&nbsp;&nbsp;MOV and MFV</span>
+                    <h4>Main valves</h4>
+                    <p>Servo driven ball valves control the main oxidizer and main fuel flow, mounted directly above the engine.</p>
+                  </article>
+                  <article class="gx-step" data-i="3">
+                    <span class="gx-n mono">03&nbsp;&nbsp;Chamber PT</span>
+                    <h4>Pressure transducer</h4>
+                    <p>A pressure tapoff through the injector means that chamber pressure can be measured directly through this pressure transducer.</p>
+                  </article>
+                  <article class="gx-step" data-i="4">
+                    <span class="gx-n mono">04&nbsp;&nbsp;Igniter</span>
+                    <h4>Solid Igniter</h4>
+                    <p>A drilled-out C6 motor fires through the center of the injector to light the mixing propellant flows.</p>
+                  </article>
+                  <article class="gx-step" data-i="5">
+                    <span class="gx-n mono">05&nbsp;&nbsp;Injector</span>
+                    <h4>6x Like Doublets</h4>
+                    <p>The injector was the most complex and time consuming component to design. Over 80 simulations and a year of iteration resulted in this critical-flow, like-doublet injector.</p>
+                    <div class="figs">
+                      <div class="fig"><b class="mono">80+</b><span>CFD iterations</span></div>
+                      <div class="fig"><b class="mono">2 PSI</b><span>manifold differential</span></div>
+                    </div>
+                  </article>
+                  <article class="gx-step" data-i="6">
+                    <span class="gx-n mono">06&nbsp;&nbsp;Chamber</span>
+                    <h4>Regeneratively Cooled</h4>
+                    <p>
+                      The chamber is printed in AlSi10Mg to fit a 5″ fincan. Fuel runs down the integrated inlet and back up 54 cooling channels inside the walls before reaching the injector, with a steady state of under
+                      300C.
+                    </p>
+                    <div class="figs">
+                      <div class="fig"><b class="mono">~300C</b><span>liner temperature</span></div>
+                      <div class="fig"><b class="mono">5″</b><span>fincan</span></div>
+                    </div>
+                    <a class="pill line" href="projectpages/goblet.html"
+                      >Read more about Goblet
+                      <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                        <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg
+                    ></a>
+                  </article>
+                </div>
+                <ol class="gx-index" aria-label="Goblet parts">
+                  <li>
+                    <button type="button" data-go="0" aria-current="step"><span class="mono">00</span>Overview</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="1"><span class="mono">01</span>Bulkhead</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="2"><span class="mono">02</span>MOV and MFV</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="3"><span class="mono">03</span>Chamber PT</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="4"><span class="mono">04</span>Igniter</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="5"><span class="mono">05</span>Injector</button>
+                  </li>
+                  <li>
+                    <button type="button" data-go="6"><span class="mono">06</span>Chamber</button>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <script type="application/json" class="gx-config">
+              {
+                "still": { "src": "assets/goblet/poster.webp", "w": 864, "h": 1080 },
+                "frames": {
+                  "w": 864,
+                  "h": 1080,
+                  "count": 660,
+                  "fadeTop": 0.3,
+                  "fadeBottom": 0.06,
+                  "d": [
+                    { "src": "assets/goblet/d-0.json", "first": 0, "n": 64 },
+                    { "src": "assets/goblet/d-1.json", "first": 512, "n": 19 },
+                    { "src": "assets/goblet/d-2.json", "first": 4, "n": 64 },
+                    { "src": "assets/goblet/d-3.json", "first": 516, "n": 18 },
+                    { "src": "assets/goblet/d-4.json", "first": 2, "n": 64 },
+                    { "src": "assets/goblet/d-5.json", "first": 258, "n": 64 },
+                    { "src": "assets/goblet/d-6.json", "first": 514, "n": 37 },
+                    { "src": "assets/goblet/d-7.json", "first": 1, "n": 64 },
+                    { "src": "assets/goblet/d-8.json", "first": 129, "n": 64 },
+                    { "src": "assets/goblet/d-9.json", "first": 257, "n": 64 },
+                    { "src": "assets/goblet/d-10.json", "first": 385, "n": 64 },
+                    { "src": "assets/goblet/d-11.json", "first": 513, "n": 64 },
+                    { "src": "assets/goblet/d-12.json", "first": 641, "n": 10 }
+                  ],
+                  "m": [
+                    { "src": "assets/goblet/m-0.json", "first": 0, "n": 42 },
+                    { "src": "assets/goblet/m-1.json", "first": 8, "n": 41 },
+                    { "src": "assets/goblet/m-2.json", "first": 4, "n": 82 },
+                    { "src": "assets/goblet/m-3.json", "first": 659, "n": 1 },
+                    { "src": "assets/goblet/m-4.json", "first": 2, "n": 84 },
+                    { "src": "assets/goblet/m-5.json", "first": 338, "n": 81 }
+                  ],
+                  "fb": [
+                    { "src": "assets/goblet/w-0.json", "first": 0, "n": 42 },
+                    { "src": "assets/goblet/w-1.json", "first": 8, "n": 41 },
+                    { "src": "assets/goblet/w-2.json", "first": 4, "n": 60 },
+                    { "src": "assets/goblet/w-3.json", "first": 484, "n": 22 },
+                    { "src": "assets/goblet/w-4.json", "first": 659, "n": 1 },
+                    { "src": "assets/goblet/w-5.json", "first": 2, "n": 60 },
+                    { "src": "assets/goblet/w-6.json", "first": 242, "n": 60 },
+                    { "src": "assets/goblet/w-7.json", "first": 482, "n": 45 }
+                  ]
+                },
+                "dim": 0.38,
+                "hold": 0.55,
+                "stops": [
+                  { "anchor": null, "frame": 0 },
+                  { "anchor": [0.77, 0.41], "frame": 120 },
+                  {
+                    "anchor": [
+                      [0.5, 0.31],
+                      [0.667, 0.72]
+                    ],
+                    "frame": 240
+                  },
+                  { "anchor": [0.575, 0.47], "frame": 360 },
+                  { "anchor": [0.51, 0.62], "frame": 430 },
+                  { "anchor": [0.719, 0.49], "frame": 540 },
+                  { "anchor": [0.688, 0.35], "frame": 659 }
+                ]
+              }
+            </script>
+          </div>
+          <div class="gx-end" aria-hidden="true">
+            <div class="gx-peek" inert>
+              <div class="wrap p-head">
+                <a class="back" href="#portfolio"
+                  ><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+                    <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
+                  </svg>
+                  Portfolio</a
+                >
+                <h1 class="p-title">Goblet</h1>
+                <p class="p-sub">N₂O/Isopropyl Flight Engine</p>
+                <div class="facts">
+                  <div class="fact">
+                    <span>Status</span>
+                    <p class="wip">In Progress</p>
+                  </div>
+                  <div class="fact">
+                    <span>Highlights</span>
+                    <p>DMLS Chamber Printed</p>
+                  </div>
+                  <div class="fact">
+                    <span>Skills</span>
+                    <p>Rapid design, simulation, and DFMA</p>
+                  </div>
+                </div>
+                <figure class="p-cover" style="margin-inline: 0"><img src="assets/img/portfolio/gobletcover.webp" width="3376" height="877" alt="Goblet: N₂O/Isopropyl Flight Engine" loading="lazy" /></figure>
+              </div>
+              <div class="wrap p-layout">
+                <nav class="toc" aria-label="On this page">
+                  <a href="#design-criteria">Design Criteria</a><a href="#chamber-design">Chamber Design</a><a href="#chamber-simulation-validation">Chamber Simulation Validation</a
+                  ><a href="#injector-design">Injector Design</a><a href="#plumbing-and-sensors">Plumbing and Sensors</a><a href="#cad-assembly">CAD Assembly</a>
+                </nav>
+                <article class="prose">
+                  <section>
+                    <p>
+                      "Goblet" is an isopropyl/nitrous oxide fueled rocket engine that I'm in the process of designing right now. It's meant to be the first regeneratively cooled flight engine in Canada. To achieve this goal,
+                      special focus must be taken towards achieving the required performance characteristics for flight. Details in this article will be a little more brief, as this project is still under very active
+                      development. The name comes from how it looks like a cup with the TVC mount points - hence, "Goblet of Fire".
+                    </p>
+                  </section>
+                  <section>
+                    <h2>Design Criteria</h2>
+                    <p>Unlike previous engines I've designed, Goblet has to meet extremely strict requirements to be compatible with a flight vehicle of any kind.</p>
+                    <ul>
+                      <li>Weight: Minimized. Previous engines range from 25kg to 10kg. Goblet must be an order of magnitude lighter, at around 1-2kg.</li>
+                      <li>Performance: 3.5kN of thrust has to be obtained in a 3 inch diameter combustion chamber to meet liftoff TWR.</li>
+                      <li>Reliablilty: Despite being lighter and higher thrust than any engine I've ever worked on, it must be capable of multiple firings without damage of any kind.</li>
+                    </ul>
+                    <figure class="media">
+                      <a href="assets/img/goblet/RPA.webp" data-alt="Goblet: Design Criteria"
+                        ><img src="assets/img/goblet/RPA.webp" width="2404" height="1384" alt="Goblet: Design Criteria" loading="lazy" decoding="async"
+                      /></a>
+                    </figure>
+                    <p>To design the initial contour of the combustion chamber, Rocket Propulsion Analysis was used, in addition to hand calculations and NASA's CEARUN chemical analysis program.</p>
+                  </section>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gx-bar">
+        <a class="pill line gx-more" href="projectpages/goblet.html"
+          >Full write-up
+          <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+            <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" /></svg></a
+        ><button class="icon-btn gx-close" type="button" aria-label="Close the tour">
+          <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+            <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" />
+          </svg>
+        </button>
+      </div>
     </div>
-  </div>
-</section>
-<section class="sec" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
-  <div class="reveal">
-    <h2 class="h2" id="about-title">About Me</h2>
-    <p class="statement">I&rsquo;m a Mechatronics Engineering student with over 32 months of professional engineering experience. <span>I love designing and building hardware, electronics, and software systems, both in my free time and for work.</span></p>
-    <div class="about-actions"><a class="pill solid" href="assets/img/TimothyCaiResume.pdf?v=ebffebb6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>Résumé</a></div>
-  </div>
-  <figure class="ph about-portrait reveal"><img src="assets/disp/aboutme.webp" width="1350" height="1800" alt="Timothy Cai in the cockpit of a jet aircraft" loading="lazy" decoding="async"></figure>
-  <figure class="ph about-fire reveal"><img src="assets/img/aboutme-banner.webp" width="3839" height="1958" alt="A fireball at a propellant test" loading="lazy" decoding="async"></figure>
-</div></section>
-<section class="sec" id="experience" aria-labelledby="exp-title">
-  <div class="wrap rail-head reveal"><div><h2 class="h2" id="exp-title">Experience</h2>
-    <p class="rail-lead">I&rsquo;ve worked in 6 different engineering roles since 2023, from in-space propulsion to nuclear medicine to semiconductor manufacturing.</p></div>
-    <div class="rail-btns"><button class="icon-btn" type="button" data-rail="prev" aria-label="Previous role" disabled><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button><button class="icon-btn" type="button" data-rail="next" aria-label="Next role"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button></div></div>
-  <div class="rail-outer"><ol class="rail" id="exp-rail" tabindex="0" aria-label="Work experience timeline, newest first">
-    <li class="tl now future" style="display:none"><!-- Neuralink: hidden for now; delete the style to show it again -->
-      <div class="tl-head"><span class="tl-year">2027</span><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2027-06">Jun to Sep 2027</time><span>4 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/neuralink-banner.webp" width="1584" height="672" alt="Neuralink" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/Neuralink.webp" width="2000" height="2000" alt="Neuralink logo" loading="lazy" decoding="async"><h3>Neuralink<span>Mechanical Intern</span></h3></div>
-          <p>Upcoming Internship!</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl now">
-      <div class="tl-head"><span class="tl-year">2026</span><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2026-05">May to Aug 2026</time><span>4 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/RL-banner.webp" width="1639" height="857" alt="Rocket Lab" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/RL.webp" width="225" height="225" alt="Rocket Lab logo" loading="lazy" decoding="async"><h3>Rocket Lab<span>Development Intern</span></h3></div>
-          <p>Engineered and tested in-space propulsion hardware (mostly injectors), as well as quality control processes.</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl">
-      <div class="tl-head"><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2026-01">Jan to Apr 2026</time><span>4 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/ro-banner.webp" width="2513" height="1100" alt="Reflect Orbital" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/RO.webp" width="800" height="470" alt="Reflect Orbital logo" loading="lazy" decoding="async"><h3>Reflect Orbital<span>Mechanical Intern</span></h3></div>
-          <p>Designed, qualified, and integrated spacecraft hardware for the biggest solar sail and mirror in the world.</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl">
-      <div class="tl-head"><span class="tl-year">2025</span><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2025-04">Apr to Aug 2025</time><span>5 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/atomic-banner.webp" width="1200" height="746" alt="Atomic Semi" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/atomic.webp" width="400" height="400" alt="Atomic Semi logo" loading="lazy" decoding="async"><h3>Atomic Semi<span>Mechanical Intern</span></h3></div>
-          <p>Developed and deployed 5 projects, including a novel non-contact “tractor beam” for wafer handling and a performant, cost-effective, automated vacuum valve.</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl">
-      <div class="tl-head"><span class="tl-year">2024</span><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2024-05">May to Dec 2024</time><span>8 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/artms-banner.webp" width="992" height="702" alt="ARTMS Inc." loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/ARTMS.webp" width="512" height="512" alt="ARTMS Inc. logo" loading="lazy" decoding="async"><h3>ARTMS Inc.<span>Mechatronics Intern</span></h3></div>
-          <p>Designed and manufactured components for a cyclotron-based isotope production system, conducting validation tests in-lab and building tools for streamlining production processes.</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl">
-      <div class="tl-head"><span class="tl-year">2023</span><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2023-08">Aug 2023 to May 2024</time><span>9 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/disc-banner.webp" width="2520" height="1326" alt="D.I. Self-Composites" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/DISC.webp" width="200" height="200" alt="D.I. Self-Composites logo" loading="lazy" decoding="async"><h3>D.I. Self-Composites<span>Mechatronics Design Intern</span></h3></div>
-          <p>Built a full-featured printing solution for the novel printing tech of DISC, including kinematics system, firmware, and slicer compatibility.</p>
-        </div>
-      </article>
-    </li>
-    <li class="tl">
-      <div class="tl-head"><span class="tl-dot" aria-hidden="true"></span>
-        <p class="tl-date"><time datetime="2023-05">May to Sep 2023</time><span>5 mo</span></p></div>
-      <article class="job">
-        <div class="job-img"><img src="assets/img/timeline/banners/powertech-banner.webp" width="4460" height="2265" alt="Powertech Laboratories" loading="lazy" decoding="async"></div>
-        <div class="job-body">
-          <div class="job-top"><img class=job-logo src="assets/img/timeline/icons/powertech.webp" width="200" height="200" alt="Powertech Laboratories logo" loading="lazy" decoding="async"><h3>Powertech Laboratories<span>Engineering Technician</span></h3></div>
-          <p>Conducted high-pressure tests on hydrogen vessels and components, and developed a heating system to increase testing capabilities.</p>
-        </div>
-      </article>
-    </li>
-  </ol>
-  <div class="rail-bar" role="scrollbar" aria-controls="exp-rail" aria-orientation="horizontal" aria-label="Scroll through roles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden><span class="rail-thumb"></span></div></div>
-</section>
-<section class="sec" id="portfolio" aria-labelledby="port-title">
-  <div class="wrap port-head reveal" id="projects"><h2 class="h2" id="port-title">Portfolio</h2><p class="lead">Come check out my projects!</p>
-    </div>
-  <div class="wrap port-sub reveal" id="work"><h3 class="h3">Work <span>8</span></h3><p class="sub-lead">Projects from my various internships!</p></div>
-  <div class="wrap"><div class="wk-grid">
-    <article class="wk star reveal" id="work-sharkbite"><div class="wk-img"><img src="assets/img/work/sharkbite.webp" width="2000" height="1500" alt="Sharkbite" style="object-position: 50% 45%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Reflect Orbital</p><h4><button type="button" aria-haspopup="dialog">&ldquo;Sharkbite&rdquo;</button></h4><p class="wk-subt">Boundary condition device</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Reflect Orbital</p></div><div class="fact"><span>When</span><p>Jan to Apr 2026</p></div><div class="fact"><span>Where</span><p>Hawthorne, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <figure class="media"><a href="assets/img/work/sharkbite-2.webp" data-lb data-alt="Two spacecraft in the Reflect Orbital lab"><img src="assets/img/work/sharkbite-2.webp" width="2000" height="1278" alt="Two spacecraft in the Reflect Orbital lab" loading="lazy" decoding="async"></a></figure>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk star flip reveal" id="work-unc-gripper"><div class="wk-img"><img src="assets/img/work/unc-gripper.webp" width="2000" height="1133" alt="UNC Gripper" style="object-position: 50% 0%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Atomic Semi</p><h4><button type="button" aria-haspopup="dialog">UNC Gripper</button></h4><p class="wk-subt">Ultrasonic Non-Contact Gripper (Tractor Beam)</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Atomic Semi</p></div><div class="fact"><span>When</span><p>May to Aug 2025</p></div><div class="fact"><span>Where</span><p>San Francisco, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-boom-cap-hdrms"><div class="wk-img"><img src="assets/img/work/boom-cap-hdrms.webp" width="1500" height="2000" alt="Boom Cap HDRMs" style="object-position: 50% 24%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Reflect Orbital</p><h4><button type="button" aria-haspopup="dialog">Boom Cap HDRMs</button></h4><p class="wk-subt">Main Payload Retainment</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Reflect Orbital</p></div><div class="fact"><span>When</span><p>Jan to Apr 2026</p></div><div class="fact"><span>Where</span><p>Hawthorne, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-gse"><div class="wk-img"><img src="assets/img/work/gse.webp" width="1600" height="2133" alt="GSE" style="object-position: 50% 58%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/RO.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Reflect Orbital</p><h4><button type="button" aria-haspopup="dialog">GSE</button></h4><p class="wk-subt">Spider (custom vehicle assembly hardware) and Qual vehicle</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Reflect Orbital</p></div><div class="fact"><span>When</span><p>Jan to Apr 2026</p></div><div class="fact"><span>Where</span><p>Hawthorne, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-vacuum-valve"><div class="wk-img"><img src="assets/img/work/vacuum-valve.webp" width="1500" height="1989" alt="Vacuum Valve" style="object-position: 50% 56%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Atomic Semi</p><h4><button type="button" aria-haspopup="dialog">Vacuum Valve</button></h4><p class="wk-subt">KF-16 Valve</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Atomic Semi</p></div><div class="fact"><span>When</span><p>May to Aug 2025</p></div><div class="fact"><span>Where</span><p>San Francisco, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <figure class="media"><a href="assets/img/work/vacuum-valve-2.webp" data-lb data-alt="Vacuum valve parts and tools laid out"><img src="assets/img/work/vacuum-valve-2.webp" width="2000" height="1481" alt="Vacuum valve parts and tools laid out" loading="lazy" decoding="async"></a></figure>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-ald-lid"><div class="wk-img"><img src="assets/img/work/ald-lid.webp" width="2000" height="1500" alt="ALD Lid" style="object-position: 40% 38%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Atomic Semi</p><h4><button type="button" aria-haspopup="dialog">ALD Lid</button></h4><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Atomic Semi</p></div><div class="fact"><span>When</span><p>May to Aug 2025</p></div><div class="fact"><span>Where</span><p>San Francisco, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-precursor-fill-station"><div class="wk-img"><img src="assets/img/work/precursor-fill-station.webp" width="1500" height="2000" alt="Precursor Fill Station" style="object-position: 50% 40%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/atomic.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Atomic Semi</p><h4><button type="button" aria-haspopup="dialog">Precursor Fill Station</button></h4><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechanical Intern, Atomic Semi</p></div><div class="fact"><span>When</span><p>May to Aug 2025</p></div><div class="fact"><span>Where</span><p>San Francisco, CA</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-    <article class="wk reveal" id="work-artms-support-hardware"><div class="wk-img"><img src="assets/img/work/artms-support-hardware.webp" width="1500" height="2000" alt="ARTMS Support Hardware" style="object-position: 50% 45%" loading="lazy" decoding="async"></div><div class="wk-body"><p class="wk-co"><img src="assets/img/timeline/icons/ARTMS.webp" width="20" height="20" alt="" loading="lazy" decoding="async">ARTMS</p><h4><button type="button" aria-haspopup="dialog">Support Hardware</button></h4><p class="wk-subt">Leak Test and Recycling Station</p><p class="wk-sum">INSERT TEXT HERE LOREM IPSUM</p><div class="wk-stats"><p class="wk-stat"><b>XX</b><span>Stat label</span></p></div></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-      <div class="wk-more" hidden>
-        <div class="facts"><div class="fact"><span>Role</span><p>Mechatronics Intern, ARTMS</p></div><div class="fact"><span>When</span><p>May to Dec 2024</p></div><div class="fact"><span>Where</span><p>Burnaby, BC</p></div></div>
-        <p>INSERT TEXT HERE. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <figure class="media"><a href="assets/img/work/artms-support-hardware-2.webp" data-lb data-alt="Close-up of the test fixture and its fittings"><img src="assets/img/work/artms-support-hardware-2.webp" width="2000" height="1500" alt="Close-up of the test fixture and its fittings" loading="lazy" decoding="async"></a></figure>
-        <figure class="media"><a href="assets/img/work/artms-support-hardware-3.webp" data-lb data-alt="Wiring inside a 3D-printed enclosure"><img src="assets/img/work/artms-support-hardware-3.webp" width="1500" height="2000" alt="Wiring inside a 3D-printed enclosure" loading="lazy" decoding="async"></a></figure>
-        <figure class="media"><a href="assets/img/work/artms-support-hardware-5.webp" data-lb data-alt="Breadboard wired to the back of the orange station"><img src="assets/img/work/artms-support-hardware-5.webp" width="1500" height="2000" alt="Breadboard wired to the back of the orange station" loading="lazy" decoding="async"></a></figure>
-        <figure class="media"><a href="assets/img/work/artms-support-hardware-4.webp" data-lb data-alt="Orange 3D-printed station on a workbench"><img src="assets/img/work/artms-support-hardware-4.webp" width="2000" height="1500" alt="Orange 3D-printed station on a workbench" loading="lazy" decoding="async"></a></figure>
-        <!-- More text: add <p>...</p>. Photos: <figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure> -->
-      </div>
-    </article>
-  </div></div>
-  <div class="wrap port-sub reveal" id="personal"><h3 class="h3">Personal <span>8</span></h3>
-    <div class="pf" role="group" aria-label="Show projects by type"><button type="button" data-f="all" aria-pressed="true">All<span>8</span></button><button type="button" data-f="rockets" aria-pressed="false">Rockets<span>5</span></button><button type="button" data-f="engines" aria-pressed="false">Engines<span>3</span></button><button type="button" data-f="hardware" aria-pressed="false">Hardware<span>7</span></button><button type="button" data-f="electronics" aria-pressed="false">Electronics<span>4</span></button><button type="button" data-f="software" aria-pressed="false">Software<span>3</span></button></div><p class="sr-only" aria-live="polite" data-pf-status></p></div>
-  <div class="wrap"><div class="bento"><a data-tags="rockets engines hardware" class="tile big tour reveal" id="goblet" href="projectpages/goblet.html" aria-haspopup="dialog"><div class="tile-img"><img src="assets/goblet/poster.webp" width="864" height="1080" alt="Render of the Goblet thrust assembly" loading="lazy" decoding="async"><span class="tour-cue"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>Take the tour</span></div><div class="tile-body"><div class="meta"><span class="wip">In Progress</span></div><h3>Goblet <small>N₂O/Isopropyl Flight Engine</small></h3><div class="stats"><div><b class="mono">3.5</b><span>kN thrust</span></div><div><b class="mono">54</b><span>cooling channels</span></div></div><ul class="hl-list"><li>DMLS Chamber Printed</li><li class="sk">Rapid design, simulation, and DFMA</li></ul></div></a><a data-tags="rockets hardware electronics software" class="tile  reveal" href="projectpages/scalable_tvc.html"><div class="tile-img"><img src="assets/disp/portfolio/First%20Flight.webp" width="1800" height="1006" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Complete</span></div><h3>Scalable Thrust Vector Control</h3><ul class="hl-list"><li>Canada-Wide Science Fair Grand Winner</li><li>International Science and Engineering Fair Finalist</li><li class="sk">Control systems, iterative design, 3D printing, electronics design, and paper writing.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="hardware electronics software" class="tile  reveal" href="projectpages/rotasat.html"><div class="tile-img"><img src="assets/img/portfolio/RotaSatCover.webp" width="2685" height="1831" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Complete</span></div><h3>RotaSat</h3><ul class="hl-list"><li>Canadian Satellite Competition Winner</li><li>ESA Cansat Best Report</li><li class="sk">Team management/logistics, hardware CAD/simulation, outreach, and project organization.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="rockets hardware electronics" class="tile wide reveal" href="projectpages/crater.html"><div class="tile-img"><img src="assets/img/portfolio/cratercover3.webp" width="3328" height="1280" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Complete</span></div><h3>Crater <small>Supersonic Certification Rocket</small></h3><div class="stats"><div><b class="mono">1280</b><span>km/hr top speed</span></div><div><b class="mono">2.8</b><span>km apogee</span></div></div><ul class="hl-list"><li>Level 2 High Power Certification</li><li class="sk">Systems design, metal 3D printing, surface mount electronics, and machining.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="hardware electronics software" class="tile  reveal" href="projectpages/disc.html"><div class="tile-img"><img src="assets/disp/portfolio/DISCCover.webp" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Complete</span></div><h3>DISC-A <small>Printer Kinematics System</small></h3><ul class="hl-list"><li class="sk">Rapid prototyping, hands-on manufacturing, 3D printing.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="rockets engines hardware" class="tile  reveal" href="projectpages/copilot.html"><div class="tile-img"><img src="assets/img/portfolio/CopilotCover.webp" width="3840" height="1876" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Complete</span></div><h3>Copilot Engine</h3><ul class="hl-list"><li>Successful Static Fire</li><li class="sk">Test procedure development, integration, and post-test analysis.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="rockets engines hardware" class="tile wide reveal" href="projectpages/ufe.html"><div class="tile-img"><img src="assets/img/portfolio/UFECover.webp" width="1474" height="831" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="wip">In Progress</span></div><h3>UFE <small>KeroLOX Rocket Engine</small></h3><ul class="hl-list"><li>Successful Wet Dress Rehearsal</li><li>Successful Test Campaign</li><li class="sk">Design calculations, fabrication, and systematic testing.</li></ul></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a><a data-tags="" class="tile strip reveal" href="projectpages/moreprojects.html"><div class="tile-img"><img src="assets/img/portfolio/MiscCover.webp" width="1200" height="630" alt="" loading="lazy" decoding="async"></div><div class="tile-body"><div class="meta"><span class="">Miscellaneous</span></div><h3>More Projects</h3></div><span class="go"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></div></div>
-</section>
-<section class="sec" id="skills" aria-labelledby="skills-title"><div class="wrap">
-  <h2 class="h2 reveal" id="skills-title">Skills</h2>
-  <p class="lead reveal">Through my work and project experiences, I&rsquo;ve picked up skills and expertise in multiple areas, from electronics design, to coding, to CAD modelling.</p>
-  <div class="sk"><div class="sk-tier reveal"><p class="sk-yrs"><b class="mono">5</b><span>years</span></p><div class="sk-item"><h3>CAD &amp; 3D Design</h3><p class="sk-tools">SOLIDWORKS, Onshape, NX, GD&amp;T</p><div class="sk-used"><a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async">Goblet</a><a href="projectpages/crater.html"><img src="assets/img/portfolio/CraterCoverHQ.webp" alt="" loading="lazy" decoding="async">Crater</a><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async">RotaSat</a><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async">Scalable TVC</a><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async">DISC-A</a></div></div><div class="sk-item"><h3>Rapid Prototyping</h3><p class="sk-tools">DFMA for FDM, SLA and DMLS printing</p><div class="sk-used"><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async">Scalable TVC</a><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async">RotaSat</a></div></div></div><div class="sk-tier reveal"><p class="sk-yrs"><b class="mono">4</b><span>years</span></p><div class="sk-item"><h3>Machining &amp; Fab</h3><p class="sk-tools">400+ hours on mill, lathe and waterjet, CAM</p><div class="sk-used"><a href="projectpages/crater.html"><img src="assets/img/portfolio/CraterCoverHQ.webp" alt="" loading="lazy" decoding="async">Crater</a><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async">DISC-A</a><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async">UFE</a></div></div><div class="sk-item"><h3>Simulation &amp; Analysis</h3><p class="sk-tools">FEA and CFD (fluids and thermal)</p><div class="sk-used"><a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async">Goblet</a><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async">UFE</a></div></div></div><div class="sk-tier reveal"><p class="sk-yrs"><b class="mono">3</b><span>years</span></p><div class="sk-item"><h3>Coding</h3><p class="sk-tools">C++, Python, control algorithms, test automation</p><div class="sk-used"><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async">Scalable TVC</a><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async">RotaSat</a><a href="projectpages/disc.html"><img src="assets/disp/portfolio/DISCCover.webp" alt="" loading="lazy" decoding="async">DISC-A</a></div></div><div class="sk-item"><h3>Electronics Design</h3><p class="sk-tools">KiCAD, EAGLE, sensors and DAQ, PCB assembly</p><div class="sk-used"><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async">Scalable TVC</a><a href="projectpages/rotasat.html"><img src="assets/img/portfolio/RotaSatCover.webp" alt="" loading="lazy" decoding="async">RotaSat</a></div></div></div><div class="sk-tier reveal"><p class="sk-yrs"><b class="mono">2</b><span>years</span></p><div class="sk-item"><h3>Fluid &amp; Vacuum Systems</h3><p class="sk-tools">Swagelok and Festo plumbing, Coriolis flow metering, helium leak checking</p><div class="sk-used"><a href="projectpages/goblet.html"><img src="assets/goblet/poster.webp" alt="" loading="lazy" decoding="async">Goblet</a><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async">UFE</a><a href="projectpages/copilot.html"><img src="assets/img/portfolio/CopilotCover.webp" alt="" loading="lazy" decoding="async">Copilot</a></div></div><div class="sk-item"><h3>Test &amp; Validation</h3><p class="sk-tools">Test automation, sensors and DAQ, qualification and vibration testing</p><div class="sk-used"><a href="projectpages/copilot.html"><img src="assets/img/portfolio/CopilotCover.webp" alt="" loading="lazy" decoding="async">Copilot</a><a href="projectpages/ufe.html"><img src="assets/img/portfolio/UFECover.webp" alt="" loading="lazy" decoding="async">UFE</a><a href="projectpages/scalable_tvc.html"><img src="assets/disp/portfolio/First%20Flight.webp" alt="" loading="lazy" decoding="async">Scalable TVC</a></div></div></div></div>
-</div></section></main>
-<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap">
-  <h2 class="h2 reveal" id="contact-title">Have questions or want to chat about projects?</h2>
-  <p class="lead reveal">Feel free to connect with me!</p>
-  <div class="about-actions reveal">
-    <a class="pill solid" href="https://www.linkedin.com/in/timothycai42/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a>
-    <a class="pill line" href="mailto:timothycai2004@gmail.com" title="timothycai2004@gmail.com"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>Email</a>
-    <a class="pill line" href="https://github.com/IyamDeeanser?tab=repositories" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>GitHub</a>
-  </div>
-  <div class="foot"><span>&copy; 2026 Timothy Cai</span><a href="#" style="color:inherit">Back to top</a></div>
-</div></section>
-<div class="gx-sheet" role="dialog" aria-modal="true" aria-label="Goblet tour">
-  <div class="gx-scroll" data-lenis-prevent><div class="gx-track">
-  <div class="gx" style="--n:7">
-    <div class="gx-pin">
-      <div class="gx-stage">
-        <img class="gx-still" src="assets/goblet/poster.webp" width="864" height="1080" alt="Render of the Goblet thrust assembly" loading="lazy">
-        <canvas class="gx-canvas" aria-hidden="true"></canvas>
-      </div>
-      <svg class="gx-lead" aria-hidden="true"><polyline points="0,0 0,0 0,0"/><circle class="a" r="5"/><circle class="b" r="2.5"/></svg>
-      <div class="gx-side">
-        <div class="gx-top"><span class="eyebrow">Now building</span><h3 class="gx-title">Goblet</h3></div>
-        <div class="gx-copy">
-        <article class="gx-step on" data-i="0"><span class="gx-n mono">00&nbsp;&nbsp;Overview</span><h4>A regeneratively cooled flight engine</h4><p>Goblet is one of the first regeneratively cooled flight engines in Canada, including both professionals and amateurs. It has to make 3.5 kN from a 3 inch chamber at an order of magnitude less mass than my previous engines, and survive multiple firings without damage.</p><div class="figs"><div class="fig"><b class="mono">3.5 kN</b><span>thrust</span></div><div class="fig"><b class="mono">1-2 kg</b><span>target mass</span></div></div></article>
-        <article class="gx-step" data-i="1"><span class="gx-n mono">01&nbsp;&nbsp;Lower Bulkhead</span><h4>Where the vehicle meets the engine</h4><p>The bulkhead is an integral part of the thrust assembly and brings both propellant feeds down from the tanks. It caps the bottom of the tanks and holds both fuel and oxidizer tubes.</p></article>
-        <article class="gx-step" data-i="2"><span class="gx-n mono">02&nbsp;&nbsp;MOV and MFV</span><h4>Main valves</h4><p>Servo driven ball valves control the main oxidizer and main fuel flow, mounted directly above the engine.</p></article>
-        <article class="gx-step" data-i="3"><span class="gx-n mono">03&nbsp;&nbsp;Chamber PT</span><h4>Pressure transducer</h4><p>A pressure tapoff through the injector means that chamber pressure can be measured directly through this pressure transducer.</p></article>
-        <article class="gx-step" data-i="4"><span class="gx-n mono">04&nbsp;&nbsp;Igniter</span><h4>Solid Igniter</h4><p>A drilled-out C6 motor fires through the center of the injector to light the mixing propellant flows.</p></article>
-        <article class="gx-step" data-i="5"><span class="gx-n mono">05&nbsp;&nbsp;Injector</span><h4>6x Like Doublets</h4><p>The injector was the most complex and time consuming component to design. Over 80 simulations and a year of iteration resulted in this critical-flow, like-doublet injector.</p><div class="figs"><div class="fig"><b class="mono">80+</b><span>CFD iterations</span></div><div class="fig"><b class="mono">2 PSI</b><span>manifold differential</span></div></div></article>
-        <article class="gx-step" data-i="6"><span class="gx-n mono">06&nbsp;&nbsp;Chamber</span><h4>Regeneratively Cooled</h4><p>The chamber is printed in AlSi10Mg to fit a 5″ fincan. Fuel runs down the integrated inlet and back up 54 cooling channels inside the walls before reaching the injector, with a steady state of under 300C.</p><div class="figs"><div class="fig"><b class="mono">~300C</b><span>liner temperature</span></div><div class="fig"><b class="mono">5″</b><span>fincan</span></div></div><a class="pill line" href="projectpages/goblet.html">Read more about Goblet <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></article>
-        </div>
-        <ol class="gx-index" aria-label="Goblet parts"><li><button type="button" data-go="0" aria-current="step"><span class="mono">00</span>Overview</button></li><li><button type="button" data-go="1"><span class="mono">01</span>Bulkhead</button></li><li><button type="button" data-go="2"><span class="mono">02</span>MOV and MFV</button></li><li><button type="button" data-go="3"><span class="mono">03</span>Chamber PT</button></li><li><button type="button" data-go="4"><span class="mono">04</span>Igniter</button></li><li><button type="button" data-go="5"><span class="mono">05</span>Injector</button></li><li><button type="button" data-go="6"><span class="mono">06</span>Chamber</button></li></ol>
-      </div>
-    </div>
-    <script type="application/json" class="gx-config">{"still": {"src": "assets/goblet/poster.webp", "w": 864, "h": 1080}, "frames": {"w": 864, "h": 1080, "count": 660, "fadeTop": 0.3, "fadeBottom": 0.06, "d": [{"src": "assets/goblet/d-0.json", "first": 0, "n": 64}, {"src": "assets/goblet/d-1.json", "first": 512, "n": 19}, {"src": "assets/goblet/d-2.json", "first": 4, "n": 64}, {"src": "assets/goblet/d-3.json", "first": 516, "n": 18}, {"src": "assets/goblet/d-4.json", "first": 2, "n": 64}, {"src": "assets/goblet/d-5.json", "first": 258, "n": 64}, {"src": "assets/goblet/d-6.json", "first": 514, "n": 37}, {"src": "assets/goblet/d-7.json", "first": 1, "n": 64}, {"src": "assets/goblet/d-8.json", "first": 129, "n": 64}, {"src": "assets/goblet/d-9.json", "first": 257, "n": 64}, {"src": "assets/goblet/d-10.json", "first": 385, "n": 64}, {"src": "assets/goblet/d-11.json", "first": 513, "n": 64}, {"src": "assets/goblet/d-12.json", "first": 641, "n": 10}], "m": [{"src": "assets/goblet/m-0.json", "first": 0, "n": 42}, {"src": "assets/goblet/m-1.json", "first": 8, "n": 41}, {"src": "assets/goblet/m-2.json", "first": 4, "n": 82}, {"src": "assets/goblet/m-3.json", "first": 659, "n": 1}, {"src": "assets/goblet/m-4.json", "first": 2, "n": 84}, {"src": "assets/goblet/m-5.json", "first": 338, "n": 81}], "fb": [{"src": "assets/goblet/w-0.json", "first": 0, "n": 42}, {"src": "assets/goblet/w-1.json", "first": 8, "n": 41}, {"src": "assets/goblet/w-2.json", "first": 4, "n": 60}, {"src": "assets/goblet/w-3.json", "first": 484, "n": 22}, {"src": "assets/goblet/w-4.json", "first": 659, "n": 1}, {"src": "assets/goblet/w-5.json", "first": 2, "n": 60}, {"src": "assets/goblet/w-6.json", "first": 242, "n": 60}, {"src": "assets/goblet/w-7.json", "first": 482, "n": 45}]}, "dim": 0.38, "hold": 0.55, "stops": [{"anchor": null, "frame": 0}, {"anchor": [0.77, 0.41], "frame": 120}, {"anchor": [[0.5, 0.31], [0.667, 0.72]], "frame": 240}, {"anchor": [0.575, 0.47], "frame": 360}, {"anchor": [0.51, 0.62], "frame": 430}, {"anchor": [0.719, 0.49], "frame": 540}, {"anchor": [0.688, 0.35], "frame": 659}]}</script>
-  </div>
-  <div class="gx-end" aria-hidden="true"><div class="gx-peek" inert>
-<div class="wrap p-head">
-  <a class="back" href="#portfolio"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Portfolio</a>
-  <h1 class="p-title">Goblet</h1>
-  <p class="p-sub">N₂O/Isopropyl Flight Engine</p>
-  <div class="facts"><div class="fact"><span>Status</span><p class="wip">In Progress</p></div><div class="fact"><span>Highlights</span><p>DMLS Chamber Printed</p></div><div class="fact"><span>Skills</span><p>Rapid design, simulation, and DFMA</p></div></div>
-  <figure class="p-cover" style="margin-inline:0"><img src="assets/img/portfolio/gobletcover.webp" width="3376" height="877" alt="Goblet: N₂O/Isopropyl Flight Engine" loading="lazy"></figure>
-</div><div class="wrap p-layout"><nav class="toc" aria-label="On this page"><a href="#design-criteria">Design Criteria</a><a href="#chamber-design">Chamber Design</a><a href="#chamber-simulation-validation">Chamber Simulation Validation</a><a href="#injector-design">Injector Design</a><a href="#plumbing-and-sensors">Plumbing and Sensors</a><a href="#cad-assembly">CAD Assembly</a></nav><article class="prose"><section><p>"Goblet" is an isopropyl/nitrous oxide fueled rocket engine that I'm in the process of designing right now. It's meant to be the first regeneratively cooled flight engine in Canada. To achieve this goal, special focus must be taken towards achieving the required performance characteristics for flight. Details in this article will be a little more brief, as this project is still under very active development. The name comes from how it looks like a cup with the TVC mount points - hence, "Goblet of Fire".</p></section><section><h2>Design Criteria</h2><p>Unlike previous engines I've designed, Goblet has to meet extremely strict requirements to be compatible with a flight vehicle of any kind.</p><ul><li>Weight: Minimized. Previous engines range from 25kg to 10kg. Goblet must be an order of magnitude lighter, at around 1-2kg.</li><li>Performance: 3.5kN of thrust has to be obtained in a 3 inch diameter combustion chamber to meet liftoff TWR.</li><li>Reliablilty: Despite being lighter and higher thrust than any engine I've ever worked on, it must be capable of multiple firings without damage of any kind.</li></ul><figure class="media"><a href="assets/img/goblet/RPA.webp" data-alt="Goblet: Design Criteria"><img src="assets/img/goblet/RPA.webp" width="2404" height="1384" alt="Goblet: Design Criteria" loading="lazy" decoding="async"></a></figure><p>To design the initial contour of the combustion chamber, Rocket Propulsion Analysis was used, in addition to hand calculations and NASA's CEARUN chemical analysis program.</p></section></article></div></div></div>
-  </div></div>
-  <div class="gx-bar"><a class="pill line gx-more" href="projectpages/goblet.html">Full write-up <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><button class="icon-btn gx-close" type="button" aria-label="Close the tour"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
-</div><script>window.__ICONS={"prev": "<svg class=\"i\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg>", "next": "<svg class=\"i\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/></svg>", "close": "<svg class=\"i\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>"}</script><script src="assets/js/vendor/lenis.min.js?v=daec1872" defer></script><script src="assets/js/site.js?v=32465f6c" defer></script><script src="assets/js/plume.js?v=57c63ffc" defer></script><script src="assets/js/goblet.js?v=38486ac7" defer></script></body></html>
+    <script>
+      window.__ICONS = {
+        prev: '<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
+          '<path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>',
+        next: '<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
+          '<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>',
+        close:
+          '<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">' +
+            '<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>',
+      };
+    </script>
+    <script src="assets/js/vendor/lenis.min.js?v=daec1872" defer></script>
+    <script src="assets/js/site.js?v=32465f6c" defer></script>
+    <script src="assets/js/plume.js?v=57c63ffc" defer></script>
+    <script src="assets/js/goblet.js?v=38486ac7" defer></script>
+  </body>
+</html>
