@@ -46,7 +46,8 @@ Each work project is an `<article class="wk">` in `index.html`, inside `<div cla
 - Clicking a tile expands it into a larger card in the middle of the screen. What it shows is in the tile's hidden `<div class="wk-more">`:
   the text. Add more `<p>` paragraphs there, and photos as
   `<figure class="media"><a href="assets/img/work/NAME.webp" data-lb><img src="assets/img/work/NAME.webp" alt="..." loading="lazy"></a></figure>`
-  (they open in the photo viewer, and sit two to a row in the card). A link to `index.html#work-<id>` opens that project directly.
+  (they open in the photo viewer, and sit two to a row in the card; a photo on its own widens to the full width).
+  For a tile that covers several projects, give each project its own `<p>` with its photos right after it. A link to `index.html#work-<id>` opens that project directly.
 
 `index.html` is wrapped to at most 225 characters a line. Some lines end in an odd place, like `</a` with the `>` on the next line:
 that is deliberate, because a line break there would otherwise add a visible space between the two pieces.
