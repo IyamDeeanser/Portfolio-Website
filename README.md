@@ -90,3 +90,6 @@ Loading is tuned for the first impression:
 The video's black was lifted to the page colour (#0A0B0D) when encoding, so the frame edges vanish. The top of each frame fades into the background, as do the sides and the bottom edge, so the render window never shows.
 
 To re-export after changing the animation, run `tools/encode_goblet_frames.py` (needs Python with Pillow and numpy, and ffmpeg) with the new video. It prints the `frames` block for the gx-config JSON; paste that in, then update each stop's `frame` and pointer `anchor` (anchors are fractions of the cropped frame; a stop can list several).
+
+Images: WebP only, at most 2400 px on the long side and under 500 KB. Bigger photos cost memory and
+scrolling smoothness for no visible gain.
