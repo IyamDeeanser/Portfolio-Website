@@ -710,9 +710,8 @@ dialog.lb::backdrop { background: transparent; }
 @media (max-width: 860px) {                            /* phones and small tablets: stars stack, so no shade over their photo */
   .wk.star .wk-img::after { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .wk::before, .wk .wk-body, .wk .wk-img::after, .wk .wk-img img { transition: none !important; }
-}
+/* the hover slide runs for everyone, including systems set to reduce motion: it is slow, smooth and only
+   happens when you point at a tile (the same choice as the hero plume) */
 
 /* highlighted stats: placeholders (XX) until the real numbers go in */
 .wk-stats { margin-top: auto; padding-top: .7rem; display: flex; flex-wrap: wrap; gap: .7rem 2.2rem; }
