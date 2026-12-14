@@ -690,6 +690,12 @@ dialog.lb::backdrop { background: transparent; }
   .bento.is-collapsed .tile:not(.big) .hl-list li { font-size: .9rem; }
 }
 @media (hover: hover) and (pointer: fine) { .more:hover { color: var(--text); border-color: var(--line-2); background: var(--bg-2); } }
+/* on phones the collapsed "Show all" is a solid bar, like the selected project filter, so it reads as the way
+   to the rest of the projects; once open, "Show fewer" goes back to the quiet outline */
+@media (max-width: 860px) {
+  .more[aria-expanded="false"] { height: 54px; background: var(--text); border-color: var(--text); color: var(--bg); font-size: .78rem; font-weight: 600; }
+  .more[aria-expanded="false"] .i { width: 15px; height: 15px; }
+}
 #personal .pf { margin-top: 1.3rem; }
 
 /* work: one tile per project, tagged with its company; a tile expands to fill the screen */
