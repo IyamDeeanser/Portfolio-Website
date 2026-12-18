@@ -213,6 +213,17 @@
       else head.scrollIntoView({ behavior: "smooth" });
     }
   }
+  // the first time each collapsed "Show all" comes into view, it plays its one-off sweep (CSS, desktop only)
+  if ("IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        if (e.target.getAttribute("aria-expanded") === "false") e.target.classList.add("nudge");
+      });
+    }, { threshold: 1, rootMargin: "0px 0px -12% 0px" });
+    moreBtns.forEach(function (btn) { seen.observe(btn); });
+  }
   moreBtns.forEach(function (btn) {
     btn.addEventListener("click", function () { setOpen(btn, btn.getAttribute("aria-expanded") !== "true"); });
   });

@@ -690,6 +690,24 @@ dialog.lb::backdrop { background: transparent; }
   .bento.is-collapsed .tile:not(.big) .hl-list li { font-size: .9rem; }
 }
 @media (hover: hover) and (pointer: fine) { .more:hover { color: var(--text); border-color: var(--line-2); background: var(--bg-2); } }
+/* on desktop the collapsed "Show all" sits a little brighter, and the first time it scrolls into view a soft
+   band of light sweeps across it while the arrow dips twice, so it reads as the way to the rest (site.js
+   adds .nudge once per page load) */
+@media (min-width: 861px) {
+  .more[aria-expanded="false"] { position: relative; overflow: hidden; color: var(--text); border-color: var(--line-2); }
+  .more[aria-expanded="false"]::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .13) 50%, transparent 70%);
+  }
+  .more.nudge[aria-expanded="false"]::after { animation: more-sweep 1.6s cubic-bezier(.45, 0, .2, 1) .15s 1 both; }
+  .more.nudge[aria-expanded="false"] .i { animation: more-dip 1.6s cubic-bezier(.45, 0, .2, 1) .25s 1 both; }
+}
+@keyframes more-sweep { to { transform: translateX(110%); } }
+@keyframes more-dip {
+  0%, 60%, 100% { transform: rotate(90deg) translateX(0); }
+  15%, 45% { transform: rotate(90deg) translateX(4px); }
+  30% { transform: rotate(90deg) translateX(0); }
+}
 /* on phones the collapsed "Show all" is a solid bar, like the selected project filter, so it reads as the way
    to the rest of the projects; once open, "Show fewer" goes back to the quiet outline */
 @media (max-width: 860px) {
