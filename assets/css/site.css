@@ -690,11 +690,16 @@ dialog.lb::backdrop { background: transparent; }
   .bento.is-collapsed .tile:not(.big) .hl-list li { font-size: .9rem; }
 }
 @media (hover: hover) and (pointer: fine) { .more:hover { color: var(--text); border-color: var(--line-2); background: var(--bg-2); } }
-/* on desktop the collapsed "Show all" sits a little brighter, and the first time it scrolls into view a soft
+/* on desktop the collapsed "Show all" is a raised, filled bar with an orange arrow, and the first time it scrolls into view a soft
    band of light sweeps across it while the arrow dips twice, so it reads as the way to the rest (site.js
    adds .nudge once per page load) */
 @media (min-width: 861px) {
-  .more[aria-expanded="false"] { position: relative; overflow: hidden; color: var(--text); border-color: var(--line-2); }
+  .more[aria-expanded="false"] {
+    position: relative; overflow: hidden; height: 56px; color: var(--text); background: var(--bg-3); border-color: #464b53;
+    font-size: .78rem; font-weight: 600; letter-spacing: .1em; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+  }
+  .more[aria-expanded="false"] .i { width: 14px; height: 14px; color: var(--accent); }
+  .more[aria-expanded="false"]:hover { background: #20232a; border-color: #555b64; }
   .more[aria-expanded="false"]::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
     background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .13) 50%, transparent 70%);
