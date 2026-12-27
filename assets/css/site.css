@@ -515,10 +515,32 @@ html.gx-open.lenis.lenis-stopped { overflow: visible; }
 @media (hover: hover) and (pointer: fine) {
   .sk-used a:hover { color: var(--text); border-color: var(--line-2); background: var(--bg-2); }
 }
+/* phones: a compact list, one row per skill. Each row has its name, its years, and an orange bar as long as
+   its share of the most years (each tier sets --y in the HTML); then its tools and smaller project chips.
+   The big tier figures and the tier rules are left out, since each row carries its own years */
 @media (max-width: 760px) {
-  .sk-tier { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .sk-yrs b { font-size: 3.2rem; }
-  .sk-item { padding-top: 0; }
+  .sk { --max: 5; margin-top: 2rem; }
+  .sk { display: grid; gap: 1.75rem; }
+  .sk-tier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 0; border-top: 0; }
+  .sk-yrs { display: none; }
+  .sk-item {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name yrs" "bar bar" "tools tools" "used used";
+    align-items: baseline; gap: .5rem .75rem; padding-top: 0; counter-reset: yrs var(--y);
+  }
+  .sk-item h3 { grid-area: name; font-size: 1.08rem; }
+  .sk-item::before {
+    content: counter(yrs) " yrs"; grid-area: yrs; font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--text-3s);
+  }
+  .sk-item::after {
+    content: ""; grid-area: bar; display: block; width: calc(100% * var(--y) / var(--max)); height: 6px; margin: .05rem 0 .15rem;
+    border-radius: 6px; background: var(--accent); transform-origin: left center; transition: transform .9s var(--ease) .15s;
+  }
+  .sk-tier.reveal:not(.in) .sk-item::after { transform: scaleX(0); }
+  .sk-tools { grid-area: tools; margin-top: 0; font-size: .875rem; line-height: 1.4; }
+  .sk-used { grid-area: used; gap: .4rem; margin-top: .15rem; }
+  .sk-used a { height: 30px; gap: .45rem; padding-right: .7rem; font-size: .8rem; }
+  .sk-used img { width: 22px; height: 22px; }
 }
 
 /* contact */
