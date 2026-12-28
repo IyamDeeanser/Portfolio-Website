@@ -516,15 +516,14 @@ html.gx-open.lenis.lenis-stopped { overflow: visible; }
   .sk-used a:hover { color: var(--text); border-color: var(--line-2); background: var(--bg-2); }
 }
 /* phones: a compact list, one row per skill. Each row has its name, its years, and an orange bar as long as
-   its share of the most years (each tier sets --y in the HTML); then its tools and smaller project chips.
-   The big tier figures and the tier rules are left out, since each row carries its own years */
+   its share of the most years (each tier sets --y in the HTML); then its tools. The big tier figures,
+   the tier rules and the project chips are left out, to keep it short */
 @media (max-width: 760px) {
-  .sk { --max: 5; margin-top: 2rem; }
-  .sk { display: grid; gap: 1.75rem; }
-  .sk-tier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 0; border-top: 0; }
+  .sk { --max: 5; display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .sk-tier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 0; border-top: 0; }
   .sk-yrs { display: none; }
   .sk-item {
-    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name yrs" "bar bar" "tools tools" "used used";
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name yrs" "bar bar" "tools tools";
     align-items: baseline; gap: .5rem .75rem; padding-top: 0; counter-reset: yrs var(--y);
   }
   .sk-item h3 { grid-area: name; font-size: 1.08rem; }
@@ -538,9 +537,7 @@ html.gx-open.lenis.lenis-stopped { overflow: visible; }
   }
   .sk-tier.reveal:not(.in) .sk-item::after { transform: scaleX(0); }
   .sk-tools { grid-area: tools; margin-top: 0; font-size: .875rem; line-height: 1.4; }
-  .sk-used { grid-area: used; gap: .4rem; margin-top: .15rem; }
-  .sk-used a { height: 30px; gap: .45rem; padding-right: .7rem; font-size: .8rem; }
-  .sk-used img { width: 22px; height: 22px; }
+  .sk-used { display: none; }
 }
 
 /* contact */
